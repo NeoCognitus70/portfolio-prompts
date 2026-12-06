@@ -482,6 +482,25 @@ projects:
       pinned tool versions in versions.md (azure-dotnet-platform#2); the A1 gate checks the Terraform
       offline, with no Azure credentials (azure-dotnet-platform#5).
 
+  - project: energy-supplier-portal-automation
+    github: GBrooks1970/energy-supplier-portal-automation
+    status: resting
+    status_label: "Phases 0-3 delivered 2026-11-25; public 2026-11-28"
+    presentation_role: showcase
+    orchestration_target: true
+    gates: ["npm run verify"]
+    notes: >-
+      Seventeenth portfolio project (P-16). Contract-first UK renewable energy supplier SUT
+      (C# / .NET 10 ASP.NET Core Minimal API + responsive React/Vite customer portal) paired with
+      a plain @playwright/test + TypeScript suite across six projects (api, desktop-chromium,
+      mobile-pixel, mobile-iphone, resilience, a11y) plus a k6 month-end surge script. Covers
+      meter reading validation, integer-pence UK billing (5% domestic VAT), one-off payments,
+      public postcode tariff quotes and Smart EV/Heat Pump switching, smart usage analytics,
+      Direct Debit bounds, Solar Export / Feed-in Tariff (FiT) multipart photo MIME + magic-byte
+      signature validation, local-only guarded fault injection (503, timeout, malformed-json,
+      offline recovery), and 7-state zero-waiver WCAG A+AA accessibility checks. Phases 0-3
+      delivered and verified green in CI (18 .NET 10 tests, 42 Playwright tests).
+
   - project: portfolio-prompts
     github: NeoCognitus70/portfolio-prompts
     status: meta
