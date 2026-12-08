@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-08T20:34Z
-updated: 2026-12-08T20:34Z
+updated: 2026-12-08T20:38Z
 project: portfolio-prompts
 type: implementation-plan
 item: LOAN-DOCS
-status: approved
+status: in-progress
 approved: "2026-12-08"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
@@ -53,4 +53,16 @@ owner decision. Present material changes in a linked revision for fresh approval
 
 ## Outcome
 
-Pending.
+### 8 December 2026
+
+Local approval record `ce56001`.
+
+The generated table and registry now agree on the lowercase decision path.
+Hold this draft until the project move, main checks and deployed links are
+verified. Default backlog, plan and log paths remain unchanged.
+
+With Python 3.13.18 the renderer check and all 50 tests passed before and
+after the change. The full workspace gate reported the same single unrelated
+classification failure both times. The owner permits a one-change exception
+only if that remains the sole failure and standalone checks and CI pass.
+Recheck those conditions and the integrated paths before delivery.
