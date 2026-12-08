@@ -6,7 +6,7 @@ description: "Record a structured, evidence-grounded WALKTHROUGH of a completed 
 Write a walkthrough document for a **test-automation-portfolio** project, or for the portfolio itself.
 
 Read and follow the [canonical prompt](../../write-walkthrough.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml) — or the literal `PROJECT=root` for a cross-portfolio batch.

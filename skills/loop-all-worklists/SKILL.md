@@ -1,6 +1,6 @@
 ---
 name: loop-all-worklists
-description: "Action ALL prepared worklists across the test-automation-portfolio in one pass — fan out one sub-agent per project with unchecked items, each executing its loop iterations (commit + PR, never merge); coupled projects share one sequential agent. MUTATING and high-impact — invoke EXPLICITLY only, never as an incidental auto-trigger. Use only on a deliberate action-all-worklists request. Takes NO project; optionally accepts PROJECTS and MAXITEMS values."
+description: "Action ALL prepared worklists across the test-automation-portfolio in one pass — fan out one sub-agent per project with unchecked items, each executing its loop iterations (commit + PR, never merge); coupled projects share one sequential agent. MUTATING and high-impact — invoke EXPLICITLY only, never as an incidental auto-trigger. Use only on a deliberate action-all-worklists request. Takes NO project; optionally accepts PROJECTS and MAXITEMS values. Check each design approval and skip blocked work and its dependants."
 ---
 
 Orchestrate worklist **execution** across the whole portfolio. **Mutating and high-impact** — only
@@ -15,7 +15,8 @@ Proceed only if the user's next message confirms; otherwise stop. Do not treat t
 triggered this skill as the confirmation.
 
 Read and follow the [canonical prompt](../../loop-all-worklists.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
+Check each design approval and skip blocked work and its dependants.
 
 - Takes **no `PROJECT=`** — it targets every `WORKLIST_<project>.md` with unchecked items. Optionally
   restrict with `PROJECTS=...` and cap per project with `MAXITEMS=<n>`.

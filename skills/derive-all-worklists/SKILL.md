@@ -6,7 +6,7 @@ description: "PREPARE worklists across the WHOLE test-automation-portfolio in on
 Orchestrate worklist **derivation** across the whole portfolio (no actioning).
 
 Read and follow the [canonical prompt](../../derive-all-worklists.prompt.md), following the body
-below its `---` divider exactly.
+below its introduction divider after the closing YAML delimiter.
 
 - Takes **no `PROJECT=`** — it targets every orchestration-enabled row in
   the bundled [registry](../../registry.yml). Optionally restrict with

@@ -6,7 +6,7 @@ description: "AFTER a development task, append an immutable implementation log i
 Write an implementation log for a **test-automation-portfolio** project.
 
 Read and follow the [canonical prompt](../../write-implementation-log.prompt.md), following the
-body below its `---` divider exactly.
+body below its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

@@ -1,3 +1,12 @@
+---
+version: 16
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Work through one item from a prepared worklist
 
 Use this prompt to complete one item from an ordered worklist, validating and verifying it before
@@ -79,7 +88,16 @@ small, reviewable, per-item commits are the point.
 - Read `WORKLIST_{PROJECT}.md`; select the **first unchecked item**. If all items are checked, go
   to Step 6 (loop completion) and **do not schedule another iteration**.
 
-## Step 2 — Implement the selected item
+## Step 2 — Check authority and implement the selected item
+
+Before implementation, apply [implementation approval](project-layout.md#implementation-approval)
+on **every** iteration. Resolve the item's plan or documented exemption. Stop before any
+implementation edit, install, commit or publication if the decision is missing or unclear.
+Report the precise blocker. An unattended worker may record it in the authorised worklist.
+For a missing plan, give the owner the `write-implementation-plan` invocation. After explicit
+approval, use the branch rule below to record and commit the approved plan before starting
+work. Preserve a recognised proposed plan and index when preparing that branch. If switching
+would overwrite or mix changes, stop. On resume verify the existing approval commit.
 
 - Re-read the item's source (review finding, backlog entry) in full before changing anything — the
   one-line summary in the worklist is a pointer, not the spec.

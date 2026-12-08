@@ -1,12 +1,13 @@
 ---
 name: onboard-project
-description: "ONBOARD an existing unregistered local repository into the test-automation portfolio. Propose and confirm its registry metadata, backlog, gates, and scaffold; then publish staged target-repo and registry draft PRs without merging. MUTATING and explicit-only; not for creating/cloning a repo or repairing an existing registry member."
+description: "ONBOARD an existing unregistered local repository into the test-automation portfolio. Propose and confirm its registry metadata, backlog, gates, and scaffold; then publish staged target-repo and registry draft PRs without merging. MUTATING and explicit-only; not for creating/cloning a repo or repairing an existing registry member. Verify standalone workflow instructions and approval before implementation."
 ---
 
 Onboard one existing local repository into the portfolio through staged, user-approved PRs.
 
 Read and follow the [canonical prompt](../../onboard-project.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
+Verify standalone workflow instructions and approval before implementation.
 
 - `PROJECT` is the prospective local folder name; it must not already be a registry row. Ask if it
   is missing.

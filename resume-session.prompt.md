@@ -1,3 +1,12 @@
+---
+version: 11
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Resume from the latest handover
 
 Paste the text below to the agent at the **start** of a new session, prefixed with
@@ -58,6 +67,12 @@ Reconcile: confirm the latest commit named in the handover's "Repository state" 
 note anything that has moved since (new commits, merged/closed PRs, a dirty tree).
 
 ## Step 4 — Confirm the resume point
+Read the plan and index if present. Apply the read-only part of
+[implementation approval](project-layout.md#implementation-approval). Report the item,
+version, decision evidence, approval commit, any exemption and the next permitted action.
+Surface missing or stale authority as a stop. Leave recording and implementation for
+the authorised execution step.
+
 Produce a short orientation summary, then propose the next move:
 - **Where things stand:** project status (1–2 lines) + which handover version you loaded (or that
   this is a bootstrap session with none).
@@ -74,7 +89,7 @@ Produce a short orientation summary, then propose the next move:
 - **Proposed next action:** the single most sensible thing to do next, with the concrete first steps.
 
 Then **stop and wait** for the user to confirm or redirect before making changes. Don't begin
-implementation off the back of your own summary unless the user says go.
+implementation until the applicable approval and project prerequisites are satisfied.
 
 ## Task-completion reporting (apply to every finished task)
 

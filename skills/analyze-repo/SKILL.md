@@ -7,7 +7,7 @@ Analyse an arbitrary repository and produce a standalone technical report. This 
 skill — no `PROJECT`, no registry, no contract.
 
 Read and follow the [canonical prompt](../../github-repo-analysis-prompt.md), following the body
-below its `---` divider exactly.
+below its introduction divider after the closing YAML delimiter.
 
 - Supply the **repository** the user named (a Git URL or a local path). If none was given, ask for it.
 - Optional **depth**: `summary` | `standard` | `deep-dive` (default `standard`).

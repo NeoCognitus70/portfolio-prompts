@@ -1,3 +1,12 @@
+---
+version: 3
+created: 2026-08-09T00:01Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Portfolio Code Reviews Summary
 
 Use this prompt to generate, inspect, or refresh the central point of reference for all latest project code reviews across the portfolio — or invoke it without pasting:

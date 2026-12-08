@@ -1,3 +1,12 @@
+---
+version: 4
+created: 2026-07-13T20:07Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Triage review findings into an approved worklist
 
 Use this prompt after a portfolio code review when you want to inspect, deduplicate, and prioritise

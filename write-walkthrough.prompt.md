@@ -1,3 +1,12 @@
+---
+version: 2
+created: 2026-09-07T08:58Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Write a walkthrough document
 
 Paste the text below to the agent after a discrete batch of work is completed, prefixed with

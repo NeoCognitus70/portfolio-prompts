@@ -1,3 +1,12 @@
+---
+version: 9
+created: 2026-06-12T14:27Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Work all worklists in parallel (loop fan-out)
 
 Paste the text below to the agent when you want **every prepared worklist actioned in one pass** —
@@ -51,6 +60,11 @@ project first, consumer second). State the partition in the report before launch
 
 ## Step 3 — Fan out
 
+Apply [implementation approval](project-layout.md#implementation-approval) before dispatch.
+For each item pass the exemption or plan path, version, owner decision and commit evidence.
+Exclude missing or ambiguous decisions and dependent work. Report each exclusion. Batch
+confirmation covers orchestration only. Apply the same checks in sequential fallback.
+
 Partition eligible targets into waves no larger than the environment's available child-agent
 slots. Launch one wave **in the same turn** (parallel). **Launch-count check:** agents launched this
 wave must equal the wave's targets, **including the one sequential agent for any coupled pair**
@@ -73,7 +87,9 @@ same branch; your OWN open worklist PR is not a stop condition; NEVER merge
 a PR.
 You are running unattended: wherever the prompt says to ask the user, do NOT
 wait - mark the item BLOCKED (reason) in the worklist, record the question,
-and move to the next item. Honour every stop condition; if one ends the run
+and move to the next independent authorised item. Recheck implementation approval
+per item. Stop before implementation when approval is missing, stale, superseded or
+out of scope. Skip dependants. Honour every stop condition; if one ends the run
 early, say so. Stay strictly inside your own project's repo and your own
 WORKLIST file - other agents are working sibling projects concurrently.
 Your final message must be the loop's closing report: items completed (with

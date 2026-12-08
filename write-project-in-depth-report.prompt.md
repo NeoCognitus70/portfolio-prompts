@@ -1,3 +1,12 @@
+---
+version: 3
+created: 2026-08-20T14:31Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Write a portfolio project in-depth report
 
 Use this prompt to create a comprehensive, evidence-based account of one registered portfolio

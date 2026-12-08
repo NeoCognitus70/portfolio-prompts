@@ -5,7 +5,7 @@ description: "GENERATE, inspect, or refresh the central point of reference for a
 
 Generate, inspect, or refresh the central point of reference for all latest project code reviews.
 
-Read and follow the [canonical prompt](../../portfolio-reviews-summary.prompt.md), following the body below its `---` divider exactly.
+Read and follow the [canonical prompt](../../portfolio-reviews-summary.prompt.md), following the body below its introduction divider after the closing YAML delimiter.
 
 - Takes **no `PROJECT=`** — it evaluates every registered project, including methodology and internal hidden-project coverage in the bundled [registry](../../registry.yml).
 - Resolves the **portfolio root** first, per the bundled [project layout](../../project-layout.md) §"Resolving the portfolio root".

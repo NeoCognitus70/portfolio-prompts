@@ -1,3 +1,12 @@
+---
+version: 5
+created: 2026-07-13T20:47Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Onboard a project into the portfolio
 
 Use this prompt for an **existing local Git repository** that should become a registered
@@ -95,6 +104,11 @@ gates or project-specific norms need it.
 
 ## Phase 2 — Present the plan and stop
 
+Include a **Development Workflow** section for the project's actual README and matching
+local agent guidance where present. Follow [implementation approval](project-layout.md#implementation-approval).
+Identify the backlog, plan and index, exact owner checkpoints, local verification commands
+and delivery records. Include a check that a standalone reader can follow these paths.
+
 Before writing anything, return an onboarding proposal containing:
 
 1. An exact YAML preview of the proposed registry row and any candidate removal.
@@ -117,6 +131,12 @@ PRs in the turn that first presents the proposal. Apply the user's corrections a
 material choice remains unresolved.
 
 ## Phase 3 — Prepare the target scaffold PR
+
+After permission to prepare the scaffold, check for an approved implementation plan covering
+these changes. For a prospective project use a portfolio-root plan naming the checkout,
+stages and files. If needed, save and present that plan, then stop for version-specific
+approval. Commit its approval before scaffold edits. Recheck scope before each later stage.
+Verify the Development Workflow section against actual paths and commands before publication.
 
 After approval, recheck both repositories for intervening changes. If the target already satisfies
 the required and approved recommended layout, record that no target PR is needed and continue to

@@ -7,7 +7,7 @@ Triage one named code review into an approved worklist without actioning its fin
 
 Read and follow the canonical prompt
 [triage-review-findings.prompt.md](../../triage-review-findings.prompt.md), following the body
-below its `---` divider exactly.
+below its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the registered project folder supplied by the user; ask if it is missing.
 - `REVIEW` = the named review directory or main index; ask if it is missing and never pick one.

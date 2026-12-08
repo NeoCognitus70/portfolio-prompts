@@ -1,3 +1,12 @@
+---
+version: 9
+created: 2026-06-12T10:05Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Derive a worklist (without actioning it)
 
 Paste the text below to the agent when you want the worklist **prepared and reviewed before any

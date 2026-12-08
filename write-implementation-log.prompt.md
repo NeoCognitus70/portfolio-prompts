@@ -1,3 +1,12 @@
+---
+version: 8
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Write an implementation log
 
 Paste the text below to the agent after a piece of development work is complete, prefixed with

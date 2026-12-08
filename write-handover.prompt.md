@@ -1,3 +1,12 @@
+---
+version: 11
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Write the session handover doc
 
 Paste the text below to the agent at the **end** of a working session, prefixed with

@@ -37,6 +37,7 @@ Requires PyYAML (`pip install pyyaml`). Review-index tests also use pinned Markd
 """
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import re
 import shutil
@@ -431,6 +432,58 @@ def check_prompt_skill_coverage(fails: list[str]) -> None:
     )
 
 
+def instructions(text: str, kind: str = "prompt") -> str:
+    """Skip the stamp and the human introduction in that order."""
+    if not text.startswith("---\n"):
+        raise ValueError("missing leading YAML")
+    header, end, rest = text[4:].partition("\n---\n")
+    keys = ["version", "created", "updated", "project", "type", "language"]
+    data = yaml.safe_load(header)
+    if not end or not isinstance(data, dict) or list(data) != keys or len(header.splitlines()) != len(keys):
+        raise ValueError("expected a flat, complete stamp")
+    if type(data["version"]) is not int or data["version"] < 1:
+        raise ValueError("invalid version")
+    if (data["project"], data["type"], data["language"]) != ("portfolio-prompts", kind, "en-GB"):
+        raise ValueError("wrong project, type or language")
+    fmt = "%Y-%m-%dT%H:%MZ"
+    times = [str(data[k]) for k in ("created", "updated")]
+    if times != sorted(times) or any(datetime.strptime(t, fmt).strftime(fmt) != t for t in times):
+        raise ValueError("invalid UTC timestamps")
+    if kind != "prompt":
+        return rest
+    intro, divider, body = rest.partition("\n---\n")
+    if not intro.strip().startswith("# ") or not divider or not body.strip():
+        raise ValueError("missing introduction, divider or instructions after YAML")
+    return body.strip()
+
+
+def check_instructions(fails: list[str]) -> None:
+    gated = {"resume-session", "loop-worklist", "loop-all-worklists", "run-project-cycle",
+             "onboard-project", "write-implementation-plan"}
+    for doc in [HERE / "README.md", HERE / "project-layout.md", HERE / "skills/README.md"]:
+        try:
+            instructions(doc.read_text(encoding="utf-8"), "guide")
+        except (ValueError, yaml.YAMLError, OSError) as exc:
+            fails.append(f"[stamp] {doc.name}: {exc}")
+    if "\n## Implementation approval\n" not in (HERE / "project-layout.md").read_text(encoding="utf-8"):
+        fails.append("[approval] missing shared section")
+    for path in sorted(HERE.glob("*prompt.md")):
+        name = "analyze-repo" if path.name == "github-repo-analysis-prompt.md" else path.name.removesuffix(".prompt.md")
+        try:
+            body = instructions(path.read_text(encoding="utf-8"))
+            wrapper = (HERE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            if f"](../../{path.name})" not in wrapper or "introduction divider after the closing YAML delimiter" not in wrapper:
+                raise ValueError("wrapper must identify the prompt and skip both YAML and introduction")
+            if name in gated:
+                gated.remove(name)
+                if "(project-layout.md#implementation-approval)" not in body:
+                    raise ValueError("missing approval reference in operative instructions")
+        except (ValueError, yaml.YAMLError, OSError) as exc:
+            fails.append(f"[instructions] {path.name}: {exc}")
+    if gated:
+        fails.append(f"[approval] missing prompts {sorted(gated)}")
+
+
 def check_release_metadata(fails: list[str]) -> None:
     backlog = (HERE / "docs" / "backlog.md").read_text(encoding="utf-8")
     fails.extend(validate_backlog_consistency(backlog))
@@ -683,6 +736,7 @@ def main() -> int:
         check_ci_workflow,
         check_internal_links,
         check_skills,
+        check_instructions,
         check_prompt_skill_coverage,
         check_release_metadata,
         check_codex_plugin,
@@ -700,7 +754,7 @@ def main() -> int:
             print("  - " + f)
         return 1
     print("check-library: PASS (registry classification, lifecycle/presentation semantics, README generated, "
-          "least-privilege CI, internal links, skills, prompt-skill coverage, release metadata, Codex plugin, working norms, "
+          "least-privilege CI, internal links, stamps and instruction boundaries, skills, prompt-skill coverage, release metadata, Codex plugin, working norms, "
           "invocation paths, worklist example, workspace preflight scenarios, handover pairs, kanban generator)")
     return 0
 
