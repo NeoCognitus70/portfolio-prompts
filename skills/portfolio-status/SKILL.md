@@ -6,7 +6,7 @@ description: "REPORT the current status of the WHOLE test-automation-portfolio: 
 Report the current status of the whole portfolio without changing it.
 
 Read and follow the [canonical prompt](../../portfolio-status.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
 
 - Takes **no `PROJECT=`** — it reports every project in the bundled
   [registry](../../registry.yml).

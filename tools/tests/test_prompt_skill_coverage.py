@@ -21,6 +21,35 @@ SPEC.loader.exec_module(CHECK_LIBRARY)
 failures = CHECK_LIBRARY.prompt_skill_coverage_failures
 
 
+class InstructionBoundaryTests(unittest.TestCase):
+    prompt = """---
+version: 1
+created: 2026-12-08T10:00Z
+updated: 2026-12-08T11:00Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
+# Human introduction
+---
+Stop here.
+---
+Second section.
+"""
+
+    def test_only_operative_body_survives(self):
+        self.assertEqual(CHECK_LIBRARY.instructions(self.prompt), "Stop here.\n---\nSecond section.")
+
+    def test_invalid_boundary_or_stamp(self):
+        for bad in [self.prompt.split("# Human")[0], self.prompt.split("Stop")[0],
+                    self.prompt[4:], self.prompt.replace("version: 1", "version: 0"),
+                    self.prompt.replace("11:00Z", "09:00Z"),
+                    self.prompt.replace("type: prompt", "type: prompt\ntype: prompt")]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                CHECK_LIBRARY.instructions(bad)
+
+
 class PromptSkillCoverageTests(unittest.TestCase):
     def test_every_prompt_wrapped_passes(self) -> None:
         self.assertEqual(

@@ -1,3 +1,12 @@
+---
+version: 2
+created: 2026-09-28T17:11Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Write a pedagogical SUT architecture and testability report
 
 Use this prompt to generate an authoritative, evidence-grounded, pedagogical architecture and testability report for a System Under Test (SUT) across desktop, polyglot microservice, dual-surface, or mobile-web implementations, or invoke it without pasting:

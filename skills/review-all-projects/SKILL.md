@@ -6,7 +6,7 @@ description: "CODE-REVIEW every test-automation-portfolio project in one pass â€
 Orchestrate a **code review** across the whole portfolio (evidence-only).
 
 Read and follow the [canonical prompt](../../review-all-projects.prompt.md), following the body
-below its `---` divider exactly.
+below its introduction divider after the closing YAML delimiter.
 
 - Takes **no `PROJECT=`** â€” it targets every orchestration-enabled row in
   the bundled [registry](../../registry.yml). Optionally restrict with

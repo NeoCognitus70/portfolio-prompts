@@ -6,7 +6,7 @@ description: "PREPARE (without actioning) a worklist for one test-automation-por
 Derive-a-worklist (no actioning) for a **test-automation-portfolio** project.
 
 Read and follow the [canonical prompt](../../derive-worklist.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

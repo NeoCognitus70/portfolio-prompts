@@ -1,8 +1,16 @@
+---
+version: 5
+created: 2026-06-19T11:35Z
+updated: 2026-12-08T12:05Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Analyse a GitHub repository (pedagogical technical report)
 
 General-purpose analysis prompt — produces a deep, evidence-based, teaching-oriented report on an
-**arbitrary** repository (typically one *outside* this portfolio). Paste the text below the `---`
-divider, or invoke it without pasting:
+**arbitrary** repository (typically one *outside* this portfolio). Paste the text below the introduction divider after the closing YAML delimiter, or invoke it without pasting:
 `Read and follow portfolio-prompts/github-repo-analysis-prompt.md`, then supply the repository
 inputs.
 

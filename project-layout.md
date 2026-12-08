@@ -1,3 +1,12 @@
+---
+version: 28
+created: 2026-06-11T19:26Z
+updated: 2026-12-08T12:05Z
+project: portfolio-prompts
+type: guide
+language: en-GB
+---
+
 # Project Layout Contract
 
 What a project must provide to participate in the `portfolio-prompts` library, and the
@@ -17,6 +26,9 @@ Every project-bound lifecycle prompt is invoked against one registered project, 
 README's **project registry** lists the valid values. If an invocation does not name a required
 `PROJECT`, the agent must **ask — never guess**, and never infer it from which files happen to be
 open.
+
+**Planning exception.** `write-implementation-plan.prompt.md` also accepts the literal
+`PROJECT=root` for the portfolio support repository. Resolve it before looking up a project.
 
 **Onboarding exception:** `onboard-project.prompt.md` requires `PROJECT=`, but it names a
 prospective local folder that must **not** already be a registry row. The prompt verifies that
@@ -329,7 +341,7 @@ conventions are common to all three — each orchestrator cites this section and
   including docs-only ones (confirmed 2026-06-10). The user authorises each merge.
 - Project-specific norms and gotchas live in the project's latest handover ("Durable lessons")
   and its `docs/project-contract.md` if present — prompts read them there, never hardcode them.
-- **Implementation plans are written to file before implementation starts** — in the project's
+- **For substantive changes, save the plan before implementation** (see [scope and exemptions](#implementation-approval)) — in the project's
   `implementation_plans` folder (registry default `docs/implementation-plans/`), from the shared
   template, with a row in the folder's `_index.md`. The plan is presented in full before approval
   is asked for. Once approved its body is not edited to match the outcome: an **Outcome** section
@@ -337,3 +349,42 @@ conventions are common to all three — each orchestrator cites this section and
   commits), and a changed plan is a new version. Adopted portfolio-wide 2026-10-06 from
   credit-dashboard-sut (its DR-041).
 - en-GB spelling in all written artefacts.
+
+## Implementation approval
+
+Apply this decision before each substantive change, including manual, resumed, delegated
+and unattended work. Present important questions and decisions as indented bullets.
+
+1. **Classify.** Record the reason for an exemption. Read-only investigations, planning,
+   factual status updates, meaning-preserving typos and routine logs, walkthroughs and
+   handovers may proceed under existing authority. Apply local gates and publication rules.
+   Pause on uncertainty. A policy edit, feature, security repair, dependency update, bug
+   fix, refactor or substantive documentation change requires a proportionate saved design.
+2. **Find the exact plan.** Resolve the repository, item, version and index row. Check
+   scope, files, acceptance criteria, prerequisites and current evidence. If missing, use
+   [write-implementation-plan](write-implementation-plan.prompt.md) in an authorised
+   planning session and stop after presentation. A blocked execution request permits
+   reporting the blocker. Obtain planning authority before creating missing records.
+3. **Verify authority.** Require the owner's explicit decision for this version, identity,
+   date, scope and merge limits. Check the original words and reconcile the index, metadata
+   and history. Worklist selection, batch consent, a prior version or a date alone cannot
+   satisfy this check. Stop on missing, ambiguous or conflicting evidence. In unattended
+   mode report the question without waiting. Skip blocked items and dependants.
+4. **Record and commit before implementation.** When the owner approves a presented plan,
+   append the decision verbatim. Set `status: approved`, `approved` to the quoted UTC date,
+   `approved-by` and `merge-authority`. Update the index and timestamp. Verify and commit
+   these records separately on the working branch. For resumed work verify the existing
+   approval commit and unchanged design. Only approved or in-progress plans can proceed.
+   Record the plan path, version and commit in the work report. Apply stricter project gates.
+5. **Track delivery.** Set `status` and `delivered` to `in-progress` on starting. Pause on
+   material design, scope, risk or acceptance changes. Preserve the old file and link a
+   new version for fresh approval. Stop rejected, deferred, cancelled, blocked, superseded
+   or completed work. Obtain separate owner authority for each merge. After verified
+   delivery record the UTC delivery date, actor, applicable PR and SHA, append the Outcome
+   and reconcile the index, backlog and board. Preserve historical decisions.
+
+Use the portfolio's `templates/implementation-plan.template.md` and
+`portfolio-docs/PORTFOLIO_FRONTMATTER_CONVENTION.md`. In a standalone project document
+the manual route in the README's **Development Workflow** section. Include the actual
+backlog, plan location, approval rule, local test commands, record locations, handover
+and merge authority. Keep public instructions usable without private links.

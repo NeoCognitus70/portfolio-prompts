@@ -1,0 +1,6 @@
+interface:
+  display_name: "Write Implementation Plan"
+  short_description: "Save a design and stop for owner approval"
+  default_prompt: "Use $portfolio-prompts:write-implementation-plan for PROJECT=<folder> ITEM=<id>."
+policy:
+  allow_implicit_invocation: false

@@ -1,3 +1,12 @@
+---
+version: 5
+created: 2026-07-13T20:03Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Portfolio status (read-only)
 
 Use this prompt for a current, cross-project view of the test-automation portfolio — or invoke it

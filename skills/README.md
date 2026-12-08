@@ -1,3 +1,12 @@
+---
+version: 14
+created: 2026-07-13T18:51Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: guide
+language: en-GB
+---
+
 # Skills — the portfolio-prompts plugin
 
 This repository is a dual-platform Claude Code and Codex plugin. Every skill delegates to the
@@ -10,6 +19,7 @@ the skill adds triggering, input handling, UI metadata, and invocation policy.
 |---|---|---|---|
 | `onboard-project` | `onboard-project.prompt.md` | project, optional GitHub repo | Explicit-only; staged scaffold + registry draft PRs |
 | `resume-session` | `resume-session.prompt.md` | project | Start of a session |
+| `write-implementation-plan` | `write-implementation-plan.prompt.md` | project or root, item or task | Save, present and stop for approval |
 | `derive-worklist` | `derive-worklist.prompt.md` | project, optional worklist source | Plan a worklist; no actioning |
 | `loop-worklist` | `loop-worklist.prompt.md` | project, optional worklist source | Explicit-only; execute one item per invocation or iteration |
 | `write-implementation-log` | `write-implementation-log.prompt.md` | project | After a development task |

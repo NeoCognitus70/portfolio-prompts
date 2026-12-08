@@ -1,3 +1,12 @@
+---
+version: 7
+created: 2026-06-12T10:53Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Derive worklists for all projects (parallel fan-out)
 
 Paste the text below to the agent when you want **worklists prepared across the portfolio in one

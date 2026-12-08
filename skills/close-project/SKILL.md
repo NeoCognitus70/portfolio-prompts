@@ -6,7 +6,7 @@ description: "In the FINAL session of a test-automation-portfolio project, close
 Close out a **test-automation-portfolio** project (terminal session).
 
 Read and follow the [canonical prompt](../../close-project.prompt.md), following the body below its
-`---` divider exactly.
+introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

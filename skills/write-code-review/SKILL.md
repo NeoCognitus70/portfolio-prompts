@@ -6,7 +6,7 @@ description: "Write a comprehensive, evidence-backed CODE REVIEW of one onboarde
 Write a comprehensive code review of a **test-automation-portfolio** project.
 
 Read and follow the [canonical prompt](../../write-code-review.prompt.md), following the body below
-its `---` divider exactly.
+its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

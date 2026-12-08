@@ -1,3 +1,12 @@
+---
+version: 97
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:05Z
+project: portfolio-prompts
+type: guide
+language: en-GB
+---
+
 # Portfolio Prompts
 
 Reusable session prompts for the **test-automation-portfolio** projects.
@@ -7,6 +16,9 @@ as its **own git repository** (`portfolio-prompts`) — the prompt library has h
 polluting any project's history.
 
 ## Start here
+
+See the [portfolio lifecycle guide](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_LIFECYCLE.md)
+and the local [implementation approval rules](project-layout.md#implementation-approval).
 
 As a human reader, start with the [prompt lifecycle and table](#prompts), choose the workflow that
 matches your job, then use its example under [Invocation](#invocation); if you installed the plugin,
@@ -75,13 +87,25 @@ by [`GBrooks1970/portfolio` decision 001](https://github.com/GBrooks1970/portfol
 presentation surface. It is a support repository, not a registered test-automation `PROJECT=`,
 and is explicitly excluded from orchestration fan-outs.
 
+## Development Workflow
+
+Use the [backlog](docs/backlog.md) and [working agreement](project-layout.md#implementation-approval).
+For substantive work, save the design under `docs/implementation-plans/`, creating the
+directory and its `_index.md` on first use. A cross-repository plan may cover the library.
+Ask the owner for the full decision if its record is unavailable locally. Present the design,
+stop for explicit version approval and commit the decision before implementation. Revisit
+material changes. Run `python tools/check-library.py` and
+`python -m unittest discover -s tools/tests`. Request each merge separately. Record results
+and remaining work in the plan, backlog and handover. Plugin publication needs its own decision.
+
 ## Prompts
 
 **Typical lifecycle** (single project):
-`resume-session` -> `derive-worklist` -> `loop-worklist` -> `write-implementation-log` / `write-walkthrough` ->
+`resume-session` -> select an item -> `write-implementation-plan` -> **owner approval** ->
+`loop-worklist` -> `write-implementation-log` / `write-walkthrough` ->
 `write-code-review` -> `write-handover` -> `close-project`.
 The `run-project-cycle` **conductor** sequences a review-driven cycle of these steps end to end for
-one project (`review -> triage -> loop -> log -> walkthrough -> handover -> optional close`), with entry/exit gates
+one project (`review -> triage -> plan -> approval -> loop -> log -> walkthrough -> handover -> optional close`), with entry/exit gates
 and owner checkpoints between stages; it delegates each stage to that stage's prompt and never
 re-implements one.
 Before a project's first lifecycle, `onboard-project` establishes its backlog/scaffold and registry
@@ -109,6 +133,7 @@ to the next approved worklist.
 | [write-sut-architecture-report.prompt.md](write-sut-architecture-report.prompt.md) | Understanding a System Under Test (SUT) architecture in depth | Keeps the target repo read-only, analyses domain models, runtime state transitions, threading, UIA3/API automation seams, and Screenplay pattern integration, writing a pedagogical report under `portfolio-pedagogical-reports/`. |
 | [triage-review-findings.prompt.md](triage-review-findings.prompt.md) | Turning one named review into planned work | Reads the named review, deduplicates and backlog-checks its findings, presents prioritised candidates for explicit user approval, then writes the canonical root-tracked portfolio worklist without actioning the project. |
 | [review-all-projects.prompt.md](review-all-projects.prompt.md) | Reviewing the whole portfolio | Orchestration fan-out, **evidence-only**: one parallel sub-agent per registry project, each following write-code-review for its project (review artefacts committed on a branch + PR, never merged); collates top findings into a cross-portfolio synthesis of common themes and highest-severity issues. |
+| [write-implementation-plan.prompt.md](write-implementation-plan.prompt.md) | Designing one change | Save, index and present the proposal. Stop for explicit version approval. |
 | [derive-worklist.prompt.md](derive-worklist.prompt.md) | Preparing work before a loop | Derivation only, **no actioning**: orients from handover + backlog, derives and cross-checks the items, writes root-tracked `WORKLIST_{PROJECT}.md` in exactly the format the loop consumes, and reports a detailed per-item breakdown in chat for review. |
 | [derive-all-worklists.prompt.md](derive-all-worklists.prompt.md) | Preparing work portfolio-wide | Orchestration fan-out, **no actioning**: one parallel sub-agent per registry project, each following derive-worklist for its project; collates all breakdowns, guard-stops, and user decisions into a single report. |
 | [loop-worklist.prompt.md](loop-worklist.prompt.md) | Working through an ordered list of steps | Completes one worklist item per invocation or scheduled iteration — implement → validate → verify → commit → record — with root-tracked `WORKLIST_{PROJECT}.md` as its control record, stop conditions, and a closing report. Claude Code may repeat it with `/loop`; Codex uses an explicit skill invocation or a separately requested automation. |
@@ -149,7 +174,7 @@ to the next approved worklist.
 
 Two equivalent forms (both require `PROJECT=` — without it the agent stops and asks):
 
-1. **Paste:** open the `.prompt.md`, copy the text below its `---` divider, prepend
+1. **Paste:** open the `.prompt.md`, copy the text below the introduction divider after the closing YAML delimiter, prepend
    `PROJECT=<folder>`, and paste it to the agent.
 2. **Read and follow:** point the agent at the file in a single chat message —
    `Read and follow portfolio-prompts/<name>.prompt.md using PROJECT=<folder>`.
@@ -182,6 +207,8 @@ Read and follow portfolio-prompts/onboard-project.prompt.md using PROJECT=mobile
 Read and follow portfolio-prompts/resume-session.prompt.md using PROJECT=calculator-screenplay-bdd
 
 # Plan worklist: derive actionable items from backlog/handover without mutating
+Read and follow portfolio-prompts/write-implementation-plan.prompt.md using PROJECT=bfx-ws-screenplay ITEM=LIVE-01
+Read and follow portfolio-prompts/write-implementation-plan.prompt.md using PROJECT=root TASK="Document the portfolio lifecycle"
 Read and follow portfolio-prompts/derive-worklist.prompt.md using PROJECT=calculator-screenplay-bdd
 
 # Execute worklist: complete one item (implement -> test -> verify -> commit)
@@ -202,7 +229,7 @@ Read and follow portfolio-prompts/write-handover.prompt.md using PROJECT=hand-ba
 
 #### 3. Single-Project End-to-End Conductor
 ```text
-# Multi-stage conductor: sequence review -> triage -> loop -> log -> walkthrough -> handover
+# Multi-stage conductor: sequence review -> triage -> plan -> approval -> loop -> log -> walkthrough -> handover
 Read and follow portfolio-prompts/run-project-cycle.prompt.md using PROJECT=orangehrm-pim-automation
 ```
 

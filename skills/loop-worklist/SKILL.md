@@ -1,13 +1,14 @@
 ---
 name: loop-worklist
-description: "EXECUTE a prepared worklist for one test-automation-portfolio project, one item per invocation or scheduled iteration (implement, validate, verify, commit, record). MUTATING — it changes the repo and opens a PR. Use when working through the prepared worklist for a named project. NOT for preparing the list (that is derive-worklist)."
+description: "EXECUTE a prepared worklist for one test-automation-portfolio project, one item per invocation or scheduled iteration (implement, validate, verify, commit, record). MUTATING — it changes the repo and opens a PR. Use when working through the prepared worklist for a named project. NOT for preparing the list (that is derive-worklist). Check approval of the exact design before each substantive item."
 ---
 
 Execute one iteration of a work loop against a **test-automation-portfolio** project. **Mutating:**
 it implements, validates, verifies, commits, and opens a PR (never merges).
 
 Read and follow the [canonical prompt](../../loop-worklist.prompt.md), following the body below its
-`---` divider exactly.
+introduction divider after the closing YAML delimiter.
+Check approval of the exact design before each substantive item.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

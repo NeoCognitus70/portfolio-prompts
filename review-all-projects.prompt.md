@@ -1,3 +1,12 @@
+---
+version: 8
+created: 2026-06-15T15:43Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Code-review every project (parallel fan-out)
 
 Paste the text below to the agent when you want **a comprehensive code review of every portfolio

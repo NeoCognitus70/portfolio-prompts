@@ -1,3 +1,12 @@
+---
+version: 8
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt — Close out a project
 
 Paste the text below to the agent in the **final session** of a project, prefixed with

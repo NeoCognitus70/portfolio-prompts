@@ -6,7 +6,7 @@ description: "At the END of a session, write the next versioned session-notes ha
 Write the end-of-session handover for a **test-automation-portfolio** project.
 
 Read and follow the [canonical prompt](../../write-handover.prompt.md), following the body below its
-`---` divider exactly.
+introduction divider after the closing YAML delimiter.
 
 - `PROJECT` = the project folder name the user supplied — a row in the bundled
   [registry](../../registry.yml).

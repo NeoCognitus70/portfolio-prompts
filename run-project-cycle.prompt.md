@@ -1,9 +1,18 @@
+---
+version: 2
+created: 2026-07-30T18:28Z
+updated: 2026-12-08T12:05Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt - Run a single project's improvement cycle (conductor)
 
 Paste the text below to run one project through a full improvement cycle end to end, prefixed with
 `PROJECT=<project folder name>` (see the README registry) - or invoke it without pasting:
 `Read and follow portfolio-prompts/run-project-cycle.prompt.md using PROJECT=<folder>`.
-It is a **conductor**: it sequences the existing single-project prompts (review -> triage -> loop ->
+It is a **conductor**: it sequences the existing single-project prompts (review -> triage -> plan -> approval -> loop ->
 log -> handover -> optional close) with explicit entry/exit gates and owner checkpoints. It does not
 re-implement any step and it is **not** a portfolio fan-out - for one step across every project use
 the `*-all-*` orchestrators (`review-all-projects`, `derive-all-worklists`, `loop-all-worklists`)
@@ -13,10 +22,8 @@ instead.
 
 You are conducting **one full improvement cycle** for the **`{PROJECT}`** portfolio project. The
 invocation names the target as `PROJECT=<folder name at the portfolio root>` - if it did not,
-**ask which project**; never guess. This prompt formalises the lifecycle the README names as a prose
-arrow-chain (`resume-session -> derive-worklist -> loop-worklist -> write-implementation-log ->
-write-code-review -> write-handover -> close-project`) into a runnable sequence with the gates and
-checkpoints that chain the steps safely.
+**ask which project**; never guess. Apply [implementation approval](project-layout.md#implementation-approval)
+before any substantive change, including reconciliation work.
 
 ## What this is, and is not
 
@@ -75,6 +82,11 @@ recorded inline for any item that needs one.
 
 ## Stage 3 - Loop the worklist
 
+Before **each** item, verify its documented exemption or its exact approved design.
+Where a plan is needed, follow [write-implementation-plan](write-implementation-plan.prompt.md),
+present it and stop. On resumption verify the explicit decision and commit the approved
+plan before implementation. Repeat on material changes. Keep the owner merge checkpoint.
+
 Follow [loop-worklist.prompt.md](loop-worklist.prompt.md) - **one item per iteration**
 (implement -> validate -> verify -> commit -> record), each on its worklist branch, opening a PR per
 its own rules. Between iterations, honour these conductor conditions:
@@ -118,7 +130,7 @@ judgement - it is an explicit owner decision.
 | 0 (reconcile) | Confirm the reconcile PR before the cycle proper | Don't build on an inconsistent source of truth |
 | 1 (review) | Review PR + top findings | Owner decides merge + whether to triage now |
 | 2 (triage) | Candidate list | Mandatory - the worklist is written only after approval |
-| 3 (each item) | Each PR / any recorded decision | Merges and decisions are the owner's |
+| 3 (each item) | Design approval before implementation, then each PR | The owner approves the plan version and separately decides each merge |
 | 6 (close) | Close-project offer | Closing is an explicit owner decision |
 
 ## Rules

@@ -6,7 +6,7 @@ description: "Write a versioned Markdown/HTML in-depth report for one registered
 Write an evidence-based in-depth report for one registered **test-automation-portfolio** project.
 
 Read and follow the [canonical prompt](../../write-project-in-depth-report.prompt.md), following the
-body below its `---` divider exactly.
+body below its introduction divider after the closing YAML delimiter.
 
 - `PROJECT` is the registered project folder supplied by the user. If none was given, ask; never
   guess.

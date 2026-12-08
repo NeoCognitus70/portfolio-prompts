@@ -1,3 +1,12 @@
+---
+version: 13
+created: 2026-06-11T19:09Z
+updated: 2026-12-08T12:03Z
+project: portfolio-prompts
+type: prompt
+language: en-GB
+---
+
 # Prompt - Write a comprehensive code review
 
 Paste the text below to the agent when you want a full, evidence-backed review of a portfolio

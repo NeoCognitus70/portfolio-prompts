@@ -6,7 +6,7 @@ description: "Write an authoritative, evidence-grounded pedagogical architecture
 Write a pedagogical architecture and testability report for a System Under Test (SUT).
 
 Read and follow the [canonical prompt](../../write-sut-architecture-report.prompt.md), following the
-body below its `---` divider exactly.
+body below its introduction divider after the closing YAML delimiter.
 
 - `SUT_PATH` is the relative path to the SUT project folder (e.g. `src/TradeBlotter.Sut` or `services/`).
 - `PROJECT` is the registered project folder supplied by the user (or derived from working directory).
