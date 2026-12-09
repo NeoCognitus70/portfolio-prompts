@@ -1,6 +1,12 @@
 # portfolio-prompts — Backlog
 
-**Version:** 33 — PP-42 resolved; installed acceptance completed 2026-11-02 and close-out recorded 2026-11-03. PP-41 merged in PR #129 as `ef43b0e`; its support records merged in PR #342 as `8387bcb`.
+**Version:** 34 — [Loan path correction](implementation-plans/2026-12-08_loan-docs-lowercase.md#outcome)
+verified on 9 December 2026 after PR #149. Use the lowercase decision register.
+The existing workspace classification finding remains open outside this
+correction. The one-change exception does not carry forward. PP counts and
+release status are unchanged.
+
+**Previous version:** 33 — PP-42 resolved; installed acceptance completed 2026-11-02 and close-out recorded 2026-11-03. PP-41 merged in PR #129 as `ef43b0e`; its support records merged in PR #342 as `8387bcb`.
 
 **Previous version:** 30 — **`portfolio-kanban-generator@1.2.0` is published** (2026-09-10, MIT, dist-tag
 `latest`) carrying PP-40, and verified from a neutral directory: the published artefact regenerates
@@ -40,7 +46,7 @@ release `0.4.1` merged through PR #76, passed its exact-merge gate, was reinstal
 and produced no attributable warning in a fresh Codex process. The installed cache matches all 66
 release-bearing source files. The remaining icon warnings belong to the external bundled `spreadsheets`
 plugin.
-**Last Updated:** 2026-11-03
+**Last Updated:** 2026-12-09
 **Based on:** Second full library review ([`docs/library-review_2026-07-13.md`](library-review_2026-07-13.md)),
 whose theme is turning the prose registry into machine-readable config and packaging the prompts as
 portable skills, and its update review
