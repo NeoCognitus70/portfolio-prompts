@@ -414,7 +414,7 @@ projects:
     backlog_dialect: risk-block
     gates: ["npm run verify"]
     deviations:
-      adr: DOCS/decision-register.md
+      adr: docs/decision-register.md
     notes: >-
       UK unsecured-loan origination workbench: one domain engine exercised through an in-memory core,
       a Node.js REST API, an Angular SPA and a Next.js backend-for-frontend by a single Serenity/JS
