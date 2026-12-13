@@ -529,6 +529,12 @@ support_repositories:
     orchestration_target: false
     notes: Public landing page for the portfolio; support surface, not a test-automation target.
 
+  - folder: swag-labs-playwright
+    github: GBrooks1970/swag-labs-playwright
+    role: Playwright and TypeScript worked examples
+    status: resting
+    orchestration_target: false
+
 # ---------------------------------------------------------------------------
 # Docker record. A project row's optional `docker:` block declares what that project needs in the
 # local Docker engine: `compose` files (relative to the project, in `-f` order), `compose_env` for

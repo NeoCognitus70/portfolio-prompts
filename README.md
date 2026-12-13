@@ -87,6 +87,9 @@ by [`GBrooks1970/portfolio` decision 001](https://github.com/GBrooks1970/portfol
 presentation surface. It is a support repository, not a registered test-automation `PROJECT=`,
 and is explicitly excluded from orchestration fan-outs.
 
+Engineers working on existing projects can consult the resting `swag-labs-playwright`
+repository for [Playwright and TypeScript worked examples](https://github.com/GBrooks1970/swag-labs-playwright).
+
 ## Development Workflow
 
 Use the [backlog](docs/backlog.md) and [working agreement](project-layout.md#implementation-approval).
