@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-13T14:10Z
-updated: 2026-12-13T14:10Z
+updated: 2026-12-13T14:11Z
 project: portfolio-prompts
 type: implementation-plan
 item: LIFECYCLE-P7-B3
-status: approved
+status: in-progress
 approved: "2026-12-13"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
