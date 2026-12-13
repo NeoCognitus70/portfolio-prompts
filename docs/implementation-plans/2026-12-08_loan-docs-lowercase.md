@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-08T20:34Z
-updated: 2026-12-09T14:20Z
+updated: 2026-12-13T14:06Z
 project: portfolio-prompts
 type: implementation-plan
 item: LOAN-DOCS
@@ -93,3 +93,9 @@ and 50 tests passed in both checkouts. Standalone integrity passed. Workspace
 integrity still fails solely on the pre-existing unclassified checkout.
 The one-change exception applies only to this correction. No general waiver,
 release, installed copy update or classification change was made.
+
+### 13 December 2026 · Workspace reassessment
+
+  - [PR #151](https://github.com/NeoCognitus70/portfolio-prompts/pull/151) classified Swag Labs as a resting support repository. Main `1141b92` passed [library integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/49117458964) and [package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/49117458982).
+  - The full workspace check passed on main and on the [Loan delivery review](https://github.com/NeoCognitus70/portfolio-prompts/pull/150) merge preview `9035d57`. Both revisions passed the registry renderer and all 50 Python tests. The preview also passed whitespace checks.
+  - The backlog, plans, logs, plan template and decision register all resolve under lowercase `docs/`. The classification finding is closed. The earlier exception covered only the original path correction.
