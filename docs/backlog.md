@@ -1,6 +1,12 @@
 # portfolio-prompts — Backlog
 
-**Version:** 34 — [Loan path correction](implementation-plans/2026-12-08_loan-docs-lowercase.md#outcome)
+**Version:** 35 — [Sudoku plan path](implementation-plans/2026-12-13_sudoku-plan-path.md#outcome)
+verified on 13 December 2026. [PR #152](https://github.com/NeoCognitus70/portfolio-prompts/pull/152)
+merged at `1aaebc9`. The registry resolves `DOCS/.implementation-plans/_index.md`.
+The full workspace check passed. [PR #150](https://github.com/NeoCognitus70/portfolio-prompts/pull/150)
+also closed the Loan delivery review after the classification fix.
+
+**Previous version:** 34 — [Loan path correction](implementation-plans/2026-12-08_loan-docs-lowercase.md#outcome)
 verified on 9 December 2026 after PR #149. Use the lowercase decision register.
 [PR #151](https://github.com/NeoCognitus70/portfolio-prompts/pull/151)
 resolved the Swag Labs classification finding. On 13 December 2026 the
