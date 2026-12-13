@@ -120,6 +120,7 @@ projects:
     deviations:
       backlog: DOCS/.planning/backlog.md
       implementation_logs: DOCS/.implementation-logs/
+      implementation_plans: DOCS/.implementation-plans/
       reviews: DOCS/.review/
       shared_templates: DOCS/.templates/
     gates:
