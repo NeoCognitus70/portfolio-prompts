@@ -1,15 +1,19 @@
 ---
 version: 1
-created: 2026-12-13T14:10Z
-updated: 2026-12-13T14:11Z
+created: 2026-12-09T18:15Z
+updated: 2026-12-13T14:20Z
 project: portfolio-prompts
 type: implementation-plan
 item: LIFECYCLE-P7-B3
-status: in-progress
-approved: "2026-12-13"
+status: implemented
+approved: "2026-12-10"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-13"
+delivered-by: Codex under owner authority
+pull-request: https://github.com/NeoCognitus70/portfolio-prompts/pull/152
+merge-commit: 1aaebc958f4a7594998004914be2b7ec779b10c8
+local-edition-created: 2026-12-13T14:10Z
 language: en-GB
 ---
 
@@ -51,3 +55,14 @@ The owner decides each merge separately.
 Withdraw a failed draft. After integration, pause dependent registration,
 propose a reviewed revert of the override and regenerated table, and repeat
 the checks. Keep the existing Sudoku index and its history intact.
+
+## Outcome
+
+### 13 December 2026
+
+  - The owner authorised the merge after [PR integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/49120089490) passed. [PR #152](https://github.com/NeoCognitus70/portfolio-prompts/pull/152) merged at 14:17:17 UTC as `1aaebc9`. Its tree matches the reviewed commit `bed889d`. Approval record `9fb71d0` preceded the mapping change.
+  - The dates above distinguish the original Batch 3 design and approval from this library edition. The owner confirmed the library scope on 13 December.
+  - [Main integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/49120458287) passed. [Package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/49120458259) passed 60 generator tests and the npm packaging dry run. The two tag-only steps were skipped on main.
+  - The full workspace and a standalone clone at `1aaebc9` passed the renderer, library integrity, all 50 Python tests and whitespace checks. The workspace covered sibling classification and handover pairs. Standalone and hosted runs skipped those two checks.
+  - The [registry](../../registry.yml) resolves the [tracked index at Sudoku main `de4a75a`](https://github.com/GBrooks1970/gb.automation.smoketests.sudoku.poc/blob/de4a75a1157f9103241b900ef692247f446d2789/DOCS/.implementation-plans/_index.md) as `DOCS/.implementation-plans/_index.md`. Removing the override in a disposable copy made the default lookup miss. Restoring it found the same Git blob. Only the Sudoku plan path and its generated row changed in the registry and table.
+  - The library mapping is delivered. Sudoku workflow adoption has a separate audit prerequisite. Check the next scheduled event and its three results before proceeding.
