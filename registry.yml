@@ -488,8 +488,8 @@ projects:
 
   - project: energy-supplier-portal-automation
     github: GBrooks1970/energy-supplier-portal-automation
-    status: resting
-    status_label: "Phases 0-3 delivered 2026-11-25; public 2026-11-28"
+    status: active
+    status_label: "Active (Tranche 1): Phases 0-3 delivered 2026-11-25; canonical docs/backlog.md v1 (PR #3) and Antigravity Gemini 4 v1 review (PR #4, Grade B-) merged 2026-12-14; ESP-MAINT-01 and review findings queued for Tranche 1"
     presentation_role: showcase
     orchestration_target: true
     gates: ["npm run verify"]
@@ -536,6 +536,12 @@ support_repositories:
   - folder: swag-labs-playwright
     github: GBrooks1970/swag-labs-playwright
     role: Playwright and TypeScript worked examples
+    status: resting
+    orchestration_target: false
+
+  - folder: swag-labs-handbuilt
+    github: GBrooks1970/swag-labs-handbuilt
+    role: Hand-built Playwright and TypeScript exploration exercise
     status: resting
     orchestration_target: false
 
