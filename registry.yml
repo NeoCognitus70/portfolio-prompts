@@ -68,13 +68,12 @@ projects:
     gates: ["npm run verify"]
     orchestration_target: true
     notes: >-
-      Maintenance accepted 2026-11-09. Backlog v15 (2026-11-11) records zero authorised work.
-      MAG-MAINT-01 and MAG-MAINT-02 are resolved. MAG-MAINT-03 (scenario counts in the verify
-      dry runs) and MAG-MAINT-04 (API response shape checks) are unauthorised LOW candidates;
-      the owner chose on 2026-11-11 to keep the project resting with them recorded. Main run
-      42717430993 passed audit, required Chromium, Firefox and Pages. WebKit passed 11/12 and
-      remains exploratory under Item #15. Final handover v25 records the parked limitation and
-      acceptance evidence.
+      Maintenance accepted 2026-11-09. Backlog v19 (2026-12-13) records zero authorised work and
+      five unauthorised candidates: MAG-MAINT-07 (MEDIUM, CI preflight and Serenity JSON count
+      guards) plus MAG-MAINT-03, MAG-MAINT-04, MAG-MAINT-06 and MAG-MAINT-08 (LOW). MAG-MAINT-01
+      and MAG-MAINT-02 are resolved. Main runs 42717430993 (2026-11-09) and 48335539543
+      (2026-12-09) passed audit, required Chromium, Firefox and Pages; WebKit passed 11/12 and
+      remains exploratory under Item #15. Latest handover is v25 in session-notes/.
     docker:
       compose: [docker-compose.yml, docker-compose.ci.yml]
       compose_env: { GHCR_OWNER: gbrooks1970 }
@@ -278,7 +277,7 @@ projects:
       type: ci
       static: ["npm run verify"]
       notes: >-
-        npm run verify (typecheck + 21 unit tests) is Docker-free and is the orchestration-safe
+        npm run verify (typecheck + 27 unit tests) is Docker-free and is the orchestration-safe
         gate. The ZAP scan (npm run dast) and the BDD exploit confirmations (npm run bdd) are
         self-contained -- each boots the pinned Juice Shop container and tears it down -- and run
         in CI (.github/workflows/ci.yml), not in verify. The pass/fail signal is npm run
@@ -301,7 +300,7 @@ projects:
       not open work. Design and decisions D2.1a-D2.7a are in docs/dast-lane-design.md; images are digest-pinned
       (Juice Shop 20.1.1, OWASP ZAP 2.17.0), and a pin bump re-triggers the Phase 0 probe (backlog DAST-M1).
       The labelled report is published at https://gbrooks1970.github.io/juice-shop-dast-automation/. Latest
-      handover is v4 in session-notes/.
+      handover is v5 in session-notes/.
     docker:
       images:
         - ref: bkimminich/juice-shop@sha256:e68144772ebaaca0ec117b38d44903af92416793230288ef7c5437fc4f26850a
@@ -342,7 +341,7 @@ projects:
       preferences, and generated stubs are never hand-edited. The plan of record is
       `auth-separation_implementation-kanban_v1.html`, a phased board of 51 AUTH-nnn tickets that opens
       offline; `docs/backlog.md` owns ticket status while the Kanban owns ticket content. Definition of
-      done is the README's 10-item production-readiness checklist, which `ADR-0005` explicitly does not pursue. Deviations: gates and standing norms are pinned in `auth-separation/docs/project-contract.md`, the first-checked gate source.ked gate source.
+      done is the README's 10-item production-readiness checklist, which `ADR-0005` explicitly does not pursue. Deviations: gates and standing norms are pinned in `auth-separation/docs/project-contract.md`, the first-checked gate source.
 
   - project: auth-separation-screenplay-poc
     github: GBrooks1970/auth-separation-screenplay-poc
@@ -396,6 +395,10 @@ projects:
     gates:
       - dotnet build src/TradeBlotter.Sut/TradeBlotter.Sut.csproj --configuration Release
       - dotnet build probes/TradeBlotter.Probe/TradeBlotter.Probe.csproj --configuration Release
+      - dotnet build src/TradeBlotter.Framework/TradeBlotter.Framework.csproj --configuration Release
+      - dotnet test tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj --configuration Release --filter FullyQualifiedName~DriverTests
+      - dotnet build src/TradeBlotter.Screenplay/TradeBlotter.Screenplay.csproj --configuration Release
+      - dotnet test tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj --configuration Release
     notes: >-
       C#/.NET 9 Windows desktop automation project. WPF trading blotter,
       vendor-neutral driver contract with FlaUI.UIA3 and WinAppDriver adapters,
