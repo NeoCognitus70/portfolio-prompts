@@ -41,6 +41,9 @@ TIER_1_PROJECTS = {
     "mobile-forex-automation",
     "gb.automation.smoketests.sudoku.poc",
     "markdown-renderer",
+    "energy-supplier-portal-automation",
+    "loan-origination-parity",
+    "credit-dashboard-sut",
 }
 
 TIER_2_PROJECTS = {
