@@ -86,9 +86,7 @@ test-automation projects, not the prompt library.
 
 PP-00..PP-42 are resolved. One item is open.
 
-### MEDIUM Priority (Score: 10–19)
-
-#### PP-43: The Kanban CLI runs silently when started through a symlink — Score: 16
+### PP-43: The Kanban CLI runs silently when started through a symlink — Score: 16
 
 **Priority Score:** Security Impact (2) + Breakage Probability (9) + Maintenance Burden (5) = **16 points**
 **Status:** IN PROGRESS: fix in [PR #158](https://github.com/NeoCognitus70/portfolio-prompts/pull/158); release `1.2.1` follows its merge.
