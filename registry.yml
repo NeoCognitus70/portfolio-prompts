@@ -222,6 +222,7 @@ projects:
     status: resting
     presentation_role: showcase
     orchestration_target: true
+    backlog_dialect: risk-block        # P-13 plan stage 2; parses 12/12 (8 Done / 4 Parked)
     gates:
       type: ci
       static: ["npm run typecheck"]
@@ -249,6 +250,9 @@ projects:
       the published /perf/ page rather than failing the deploy. Decisions are in
       docs/decision-register.md (DR-PB-01..11); latest handover is v5 in session-notes/ and
       predates the v29-v30 backlog reconciliations, so the backlog governs current lifecycle state.
+      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
+      `static` CI job by a pinned `portfolio-kanban-generator` (`npm run lint:kanban`), is
+      published at https://gbrooks1970.github.io/parabank-bank-automation/kanban/.
     docker:
       compose: [docker-compose.yml]
       images:
