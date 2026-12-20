@@ -30,8 +30,9 @@
  * carrying header fields, an unresolved ADR citation, or a non-deterministic
  * render. `--check` additionally fails on a missing or stale board.
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseBacklog } from './lib/adapters.mjs';
 import { deriveAll, computeStats, IN_FLIGHT } from './lib/derive-status.mjs';
 import { loadOverride, validateOverride, mergeContent, resolveAdrCitations } from './lib/override.mjs';
@@ -199,7 +200,23 @@ function statusSummary(stats) {
   return Object.entries(stats.byStatus).map(([k, v]) => `${v} ${k}`).join(' / ');
 }
 
-// CLI entry (only when run directly, not when imported by tests).
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('generate-kanban.mjs')) {
+/**
+ * True when this module is the process entry point, however it was started (PP-43).
+ *
+ * npx and npm scripts start a bin through `node_modules/.bin/<name>`, a symlink on Linux, so
+ * `process.argv[1]` is the link while `import.meta.url` is the real file. Comparing the two
+ * literally made every Linux CI drift-gate exit 0 having done nothing. Compare real paths.
+ * Importing the module (as the tests do) never runs the CLI.
+ */
+export function isCliEntry(entry = process.argv[1], self = fileURLToPath(import.meta.url)) {
+  if (!entry) return false;
+  try {
+    return realpathSync(entry) === realpathSync(self);
+  } catch {
+    return false;
+  }
+}
+
+if (isCliEntry()) {
   process.exit(run(process.argv.slice(2)));
 }

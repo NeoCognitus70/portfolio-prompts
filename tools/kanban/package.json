@@ -1,10 +1,11 @@
 {
   "name": "portfolio-kanban-generator",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Self-contained per-project implementation-Kanban board generator with a CI drift-gate (--check). Derives every ticket's status from the backlog - via the dependency graph (auth-table) or the authored status (risk-block); zero runtime dependencies (vanilla Node).",
   "type": "module",
   "bin": {
-    "generate-kanban": "generate-kanban.mjs"
+    "generate-kanban": "generate-kanban.mjs",
+    "portfolio-kanban-generator": "generate-kanban.mjs"
   },
   "exports": {
     ".": "./generate-kanban.mjs",
