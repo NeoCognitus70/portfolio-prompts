@@ -89,7 +89,7 @@ PP-00..PP-42 are resolved. One item is open.
 ### PP-43: The Kanban CLI runs silently when started through a symlink — Score: 16
 
 **Priority Score:** Security Impact (2) + Breakage Probability (9) + Maintenance Burden (5) = **16 points**
-**Status:** IN PROGRESS: fix in [PR #158](https://github.com/NeoCognitus70/portfolio-prompts/pull/158); release `1.2.1` follows its merge.
+**Status:** IN PROGRESS: fix merged in [PR #158](https://github.com/NeoCognitus70/portfolio-prompts/pull/158) (`f59aab6`); release `1.2.1` goes through npm staging (P-13 plan v3).
 **Authority:** P-13 plan v2, approved by Gary Brooks on 2026-12-20 ("Approve v2 as recommended"), stage 2F. The owner authorised the agent to push the single tag `kanban-v1.2.1` once the fix PR has merged on green.
 
 **Problem:**
@@ -99,7 +99,7 @@ PP-00..PP-42 are resolved. One item is open.
 - [x] Tests start the CLI as a child process, by its `.mjs` path and through a bin-style symlink, and fail on a missing `kanban:` line or a drifted board that does not exit 1. The PR's first run, with only the tests, failed on Linux.
 - [x] `publish-kanban.yml` runs on generator pull requests and installs the packed tarball, running it through `npx` under both bin names; zero output fails the job.
 - [ ] The entry guard compares real paths; `portfolio-kanban-generator` is a `bin` alias; the version is `1.2.1`. The PR run after the fix passes.
-- [ ] `portfolio-kanban-generator@1.2.1` is published and a consuming repository's CI log shows its `kanban:` line.
+- [ ] `portfolio-kanban-generator@1.2.1` is published and a consuming repository's CI log shows its `kanban:` line. npm refused a direct publish (`E_STAGE_REQUIRED`), so under P-13 plan v3 the workflow stages the release and the owner approves it with 2FA.
 
 ---
 
