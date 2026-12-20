@@ -167,16 +167,21 @@ A release is cut by pushing a tag `kanban-v<version>` that matches the `version`
 [package.json](package.json); the [`publish-kanban`](../../.github/workflows/publish-kanban.yml)
 workflow then runs the test suite, a packaged-CLI smoke test (the packed tarball installed into a
 throwaway project and run through `npx` under both bin names, failing on silence) and
-`npm publish --access public`. The same checks, without publishing, run on pushes to `main` and
-on pull requests that touch the generator. It needs a
-repository secret **`NPM_TOKEN`** (an npm automation token for an account that owns the
-package name).
+`npm stage publish --access public` (npm 11.21.3, pinned). Staging puts the version in the registry
+without making it public; it goes live only when a maintainer approves it with 2FA. The stage id
+is in the run's job summary. The same checks, with a dry run of the staging command instead of
+staging, run on pushes to `main` and on pull requests that touch the generator. It needs a
+repository secret **`NPM_TOKEN`**: an npm granular access token with read and write access to
+this package. Staging accepts any token type, so it needs no 2FA bypass.
 
 ```bash
 # 1. bump tools/kanban/package.json "version", commit, merge to main
 # 2. cut the release
 git tag kanban-v1.2.1
 git push origin kanban-v1.2.1
+# 3. approve the staged version (prompts for 2FA)
+npx npm@11.21.3 stage list portfolio-kanban-generator
+npx npm@11.21.3 stage approve <stage-id>
 ```
 
 To publish manually instead (from this directory, logged in to npm):
