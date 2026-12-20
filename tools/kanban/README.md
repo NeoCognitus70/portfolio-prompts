@@ -19,11 +19,15 @@ source repo that hosts this directory stays private; only the npm package is pub
 
 ```bash
 # run straight from npm — no install, pinned to an exact version (for CI)
-npx portfolio-kanban-generator@1.1.0 --check --dialect auth-table --project my-project
+npx --yes portfolio-kanban-generator@1.2.1 --check --dialect auth-table --project my-project
 
 # write / refresh the board (run from the project repo root)
-npx portfolio-kanban-generator@1.1.0 --project my-project
+npx --yes portfolio-kanban-generator@1.2.1 --project my-project
 ```
+
+**Pin 1.2.1 or later.** Up to 1.2.0 the CLI did nothing when started through a symlink, which is
+how `npx` and npm scripts start a bin on Linux: a CI drift-gate exited 0 without checking (PP-43).
+Every run prints a `kanban:` result line; a gate step whose CI log has no such line is not running.
 
 Or, from a checkout of this repo (development / the library's own gate):
 
@@ -144,7 +148,10 @@ cd tools/kanban && node --test
 
 The suite covers the derive-status rule against its truth table, both adapters,
 override validation, ADR resolution, and end-to-end generation / drift / determinism
-over the fixtures. It also runs inside `python tools/check-library.py`
+over the fixtures. `test/cli-entry.test.mjs` starts the real CLI as a child process, by its
+`.mjs` path and through a bin-style symlink, and fails if it prints no `kanban:` result line or
+does not fail on a drifted board (PP-43; the symlink case skips where symlinks need privileges,
+as on a default Windows account, and is binding on Linux CI). It also runs inside `python tools/check-library.py`
 (check `check_kanban`) and is guarded across the language boundary by
 `tools/tests/test_kanban_generator.py`.
 
@@ -158,15 +165,18 @@ release with `npm pack --dry-run`.
 
 A release is cut by pushing a tag `kanban-v<version>` that matches the `version` in
 [package.json](package.json); the [`publish-kanban`](../../.github/workflows/publish-kanban.yml)
-workflow then runs the test suite and `npm publish --access public`. It needs a
+workflow then runs the test suite, a packaged-CLI smoke test (the packed tarball installed into a
+throwaway project and run through `npx` under both bin names, failing on silence) and
+`npm publish --access public`. The same checks, without publishing, run on pushes to `main` and
+on pull requests that touch the generator. It needs a
 repository secret **`NPM_TOKEN`** (an npm automation token for an account that owns the
 package name).
 
 ```bash
 # 1. bump tools/kanban/package.json "version", commit, merge to main
 # 2. cut the release
-git tag kanban-v1.1.0
-git push origin kanban-v1.1.0
+git tag kanban-v1.2.1
+git push origin kanban-v1.2.1
 ```
 
 To publish manually instead (from this directory, logged in to npm):

@@ -1,6 +1,8 @@
 # portfolio-prompts — Backlog
 
-**Version:** 35 — [Sudoku plan path](implementation-plans/2026-12-13_sudoku-plan-path.md#outcome)
+**Version:** 36 — **PP-43 opened (2026-12-20):** the Kanban CLI exits 0 having done nothing when started through a symlink, so every Linux CI drift-gate was inert; fix and 1.2.1 release under the owner-approved P-13 plan v2. In progress.
+
+**Previous version:** 35 — [Sudoku plan path](implementation-plans/2026-12-13_sudoku-plan-path.md#outcome)
 verified on 13 December 2026. [PR #152](https://github.com/NeoCognitus70/portfolio-prompts/pull/152)
 merged at `1aaebc9`. The registry resolves `DOCS/.implementation-plans/_index.md`.
 The full workspace check passed. [PR #150](https://github.com/NeoCognitus70/portfolio-prompts/pull/150)
@@ -82,7 +84,24 @@ test-automation projects, not the prompt library.
 
 ## Outstanding Items
 
-None. PP-00..PP-42 are resolved.
+PP-00..PP-42 are resolved. One item is open.
+
+### MEDIUM Priority (Score: 10–19)
+
+#### PP-43: The Kanban CLI runs silently when started through a symlink — Score: 16
+
+**Priority Score:** Security Impact (2) + Breakage Probability (9) + Maintenance Burden (5) = **16 points**
+**Status:** IN PROGRESS: fix in [PR #158](https://github.com/NeoCognitus70/portfolio-prompts/pull/158); release `1.2.1` follows its merge.
+**Authority:** P-13 plan v2, approved by Gary Brooks on 2026-12-20 ("Approve v2 as recommended"), stage 2F. The owner authorised the agent to push the single tag `kanban-v1.2.1` once the fix PR has merged on green.
+
+**Problem:**
+`generate-kanban.mjs` ran only when `import.meta.url === \`file://${process.argv[1]}\`` or `argv[1]` ended with `generate-kanban.mjs`. On Linux, `npx` and npm scripts start the bin through a `node_modules/.bin/generate-kanban` symlink, so neither matched and the process exited 0 having done nothing. Every CI drift-gate wired to the package passed vacuously (ParaBank `main` run 50671897882, Saleor PR run 50676258776, auth-separation, credit-dashboard, and bfx since 2026-09-15). On Windows the `.cmd` shim passes the real `.mjs` path, so local runs worked and hid it. The 2026-09-22 P-13 reconciliation found the symptom and asked for a `bin` alias, a packaged smoke test and a patch release; none was made.
+
+**Success Criteria:**
+- [x] Tests start the CLI as a child process, by its `.mjs` path and through a bin-style symlink, and fail on a missing `kanban:` line or a drifted board that does not exit 1. The PR's first run, with only the tests, failed on Linux.
+- [x] `publish-kanban.yml` runs on generator pull requests and installs the packed tarball, running it through `npx` under both bin names; zero output fails the job.
+- [ ] The entry guard compares real paths; `portfolio-kanban-generator` is a `bin` alias; the version is `1.2.1`. The PR run after the fix passes.
+- [ ] `portfolio-kanban-generator@1.2.1` is published and a consuming repository's CI log shows its `kanban:` line.
 
 ---
 
@@ -91,12 +110,12 @@ None. PP-00..PP-42 are resolved.
 | Priority | Count | Status Distribution |
 |---|---|---|
 | HIGH (20–30) | 0 | — |
-| MEDIUM (10–19) | 21 | **21 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42) — 0 open |
+| MEDIUM (10–19) | 22 | **21 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42) — 1 open (PP-43, in progress) |
 | LOW (0–9) | 22 | **22 complete** (PP-01, PP-02, PP-06..PP-09, PP-11, PP-12, PP-17..PP-24, PP-27, PP-28, PP-29, PP-30, PP-35, PP-41) — 0 open |
-| **Total Outstanding** | **0** | — |
+| **Total Outstanding** | **1** | PP-43 (MEDIUM, in progress) |
 | Resolved | 43 | PP-00..PP-42 |
 
-**Outstanding, by suggested order:** None.
+**Outstanding, by suggested order:** PP-43.
 
 ---
 
