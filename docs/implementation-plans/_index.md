@@ -1,7 +1,7 @@
 ---
-version: 14
+version: 15
 created: 2026-11-02T18:26Z
-updated: 2026-12-21T16:49Z
+updated: 2026-12-21T19:01Z
 project: portfolio-prompts
 type: implementation-plan-index
 language: en-GB
@@ -11,6 +11,7 @@ language: en-GB
 
 | Item | Plan | Status |
 |---|---|---|
+| LIB-MAINT-01 | [Kanban package validation after publication v1](2026-12-21_lib-maint-01-kanban-package-validation.md) | approved by the project owner on 2026-12-21 with all three decisions. Delivery pending. |
 | LIFECYCLE-P7-B4 | [Prompt library workflow and backlog resolution v1](2026-12-21_lifecycle-p7-b4-workflow.md) | implemented, approved by the project owner on 2026-12-21. Verified 2026-12-21 at `ae693ff` via [#160](https://github.com/NeoCognitus70/portfolio-prompts/pull/160). Owner exception limited to the existing-version npm dry run. |
 | LIFECYCLE-P7-B3 | [Sudoku plan path v1](2026-12-13_sudoku-plan-path.md) | Implemented. Batch 3 v1 approved 2026-12-10. Library scope confirmed and [PR #152](https://github.com/NeoCognitus70/portfolio-prompts/pull/152) verified on 2026-12-13 at `1aaebc9`. |
 | LOAN-DOCS | [Lowercase documentation v1](2026-12-08_loan-docs-lowercase.md) | Implemented. Approved by the project owner on 2026-12-08. Verified 2026-12-09 in [PR 149](https://github.com/NeoCognitus70/portfolio-prompts/pull/149). |
