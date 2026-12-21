@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-21T18:55Z
-updated: 2026-12-21T19:01Z
+updated: 2026-12-21T19:06Z
 project: portfolio-prompts
 type: implementation-plan
 item: LIB-MAINT-01
-status: approved
+status: in-progress
 approved: "2026-12-21"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
@@ -75,4 +75,20 @@ Withdraw the draft or seek approval to revert the repair only. Repeat the gates,
 
 ## Outcome
 
-Proposed on 21 December 2026. No implementation or test execution.
+### 21 December 2026 · Implementation checks
+
+Approval commit `ac6169f` preceded implementation on `c93331c`.
+
+  - The workflow regression failed on the unconditional dry run. All
+    three workflow tests and six registry tests then passed, including
+    a malformed tag that initially passed through type coercion.
+  - The live registry check identified `1.2.1` as published. In a disposable
+    copy `1.2.2` was absent. The pinned staging dry run exited zero without
+    credentials. Injected exits 23 and 0 reached the shell unchanged.
+  - Node 24.22.3 on Windows passed 67 tests. One symlink test skipped
+    with `EPERM` and requires Linux CI. The packed archive contained eight
+    files, excluding CI and tests. Both CLI names returned 0 for the clean
+    board and 1 for drift with the expected messages.
+  - Release steps, token scope and permissions were unchanged. No tag,
+    staging or publication was requested. Record hosted and merged results
+    before marking delivery complete.
