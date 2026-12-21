@@ -385,6 +385,7 @@ projects:
     presentation_role: showcase
     orchestration_target: true
     gates: ["npm run verify"]
+    backlog_dialect: risk-block
     notes: >-
       Fourteenth portfolio project (P-12). Production-grade GraphQL e-commerce automation showcase
       built on Saleor 3.23 (BSD-3-Clause) using the Screenplay Pattern, Serenity/JS, Cucumber, and
@@ -392,6 +393,7 @@ projects:
       journeys across catalogue browsing, customer authentication, multi-line checkout, and staff
       fulfilment, with read-only smoke safety profiles, Docker Compose SUT orchestration, and comprehensive
       living documentation.
+      The implementation Kanban board, generated from `docs/backlog.md` and checked in CI by `npm run lint:kanban` with `portfolio-kanban-generator@1.2.1`, is published at https://gbrooks1970.github.io/saleor-graphql-automation/kanban/.
     docker:
       compose: [docker/docker-compose.yml]
       compose_project: docker
