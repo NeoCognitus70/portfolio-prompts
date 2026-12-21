@@ -1,16 +1,19 @@
 ---
 version: 1
 created: 2026-12-21T15:45Z
-updated: 2026-12-21T16:03Z
+updated: 2026-12-21T16:49Z
 local-edition-created: 2026-12-21T15:57Z
 project: portfolio-prompts
 type: implementation-plan
 item: LIFECYCLE-P7-B4
-status: in-progress
+status: implemented
 approved: "2026-12-21"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-21"
+delivered-by: Codex under owner authority
+pull-request: https://github.com/NeoCognitus70/portfolio-prompts/pull/160
+merge-commit: ae693ffc6daea9ce4394aeeddcad25cddb12c8e4
 language: en-GB
 ---
 
@@ -112,5 +115,27 @@ used Python 3.13.18, PyYAML 6.0.3, Markdown 3.10.3 and Node 24.22.3.
     as expected and recovered. Authority simulations recorded 12 holds
     and four permitted controls.
 
-Delivery remains in progress pending review, an owner merge decision and
-verification on the integrated revision.
+### Integrated on 21 December 2026
+
+The project owner authorised [#160](https://github.com/NeoCognitus70/portfolio-prompts/pull/160) separately. It merged at 16:40:35 UTC.
+[Main `ae693ff`](https://github.com/NeoCognitus70/portfolio-prompts/commit/ae693ffc6daea9ce4394aeeddcad25cddb12c8e4) has the same tree as the reviewed
+`b00140c`. Only the project owner can authorise another merge.
+
+  - [Main integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50848716662) passed. The renderer
+    reported an up-to-date table. Integrity and all 51 tests passed in both
+    the workspace (30.910 s for the tests) and a standalone clone (30.874 s).
+    Only the workspace ran sibling classification and paired handover checks.
+  - [Package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50848716442) **failed** on
+    Node 20.20.2. All 62 generator tests, the pack dry run and packaged CLI
+    smoke test passed. The staging dry run rejected the already published
+    version `1.2.1`. A registry lookup confirmed that version. The package
+    and workflow are unchanged from `61b9fb1`. The tag-only steps skipped.
+    Nothing was staged or published.
+  - **Exception.** On 21 December 2026 the project owner accepted this
+    dry-run failure for #160 alone. The failed run remains visible. Every
+    later run requires normal validation. Any CI repair, release or further
+    exception needs a separate decision.
+  - The merged export passed 16 local link and anchor checks. Broken
+    headings, index paths and reciprocal revision links failed as expected
+    and passed after restoration. Simulated authority checks held 12 cases
+    and permitted four. No production agent was exercised.
