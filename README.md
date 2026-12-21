@@ -1,7 +1,7 @@
 ---
-version: 101
+version: 102
 created: 2026-06-11T19:09Z
-updated: 2026-12-21T15:59Z
+updated: 2026-12-21T16:03Z
 project: portfolio-prompts
 type: guide
 language: en-GB
@@ -124,8 +124,9 @@ python tools/check-library.py
 python -m unittest discover -s tools/tests
 ```
 
-Repeat in a standalone checkout and in the workspace. Only the workspace
-can check the sibling folders and handover pairs. After editing
+Repeat in a standalone checkout and in the workspace. Name the checkout
+`portfolio-prompts` so it matches the plugin manifest. Only the workspace
+can check sibling folders and handover pairs. After editing
 [registry.yml](registry.yml), run `python tools/render-registry.py` to refresh
 the table above, then rerun the checks.
 

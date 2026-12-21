@@ -36,7 +36,7 @@ class LibraryBacklogTests(unittest.TestCase):
         library, = (row for row in registry["projects"] if row["project"] == "portfolio-prompts")
         paths = registry["defaults"] | (library.get("deviations") or {})
 
-        # A checkout may have any directory name and no portfolio siblings.
+        # Resolving the backlog must not require a parent workspace.
         self.assertEqual(paths["backlog"], "docs/backlog.md")
         self.assertTrue((root / paths["backlog"]).is_file())
 

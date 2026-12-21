@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-21T15:45Z
-updated: 2026-12-21T15:58Z
+updated: 2026-12-21T16:03Z
 local-edition-created: 2026-12-21T15:57Z
 project: portfolio-prompts
 type: implementation-plan
@@ -94,4 +94,23 @@ repeat the affected checks and hold dependent registration until recovery.
 
 ## Outcome
 
-Approval recorded before implementation. Verification and delivery pending.
+### Local checks on 21 December 2026
+
+Approval record `f9a05c9` preceded the changes in `3274cc6`. Verification
+used Python 3.13.18, PyYAML 6.0.3, Markdown 3.10.3 and Node 24.22.3.
+
+  - The regression failed on the old path, passed on the inherited path
+    and rejected a deliberately restored override. All other registry
+    fields and the remaining 18 project rows were unchanged.
+  - Renderer, library integrity and all 51 Python tests passed in the
+    workspace and a standalone clone named `portfolio-prompts`. The
+    workspace included sibling and handover checks. The standalone copy
+    skipped both. An initial differently named clone failed the existing
+    plugin name check. No plugin setting changed.
+  - A standalone export passed 16 local links and anchors in the workflow
+    and planning records. Heading, path and reciprocal-link controls failed
+    as expected and recovered. Authority simulations recorded 12 holds
+    and four permitted controls.
+
+Delivery remains in progress pending review, an owner merge decision and
+verification on the integrated revision.
