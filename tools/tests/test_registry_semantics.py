@@ -4,6 +4,8 @@ import importlib.util
 import unittest
 from pathlib import Path
 
+import yaml
+
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "check-library.py"
 SPEC = importlib.util.spec_from_file_location("check_library", MODULE_PATH)
@@ -25,6 +27,18 @@ def project_row(
         "presentation_role": presentation_role,
         "orchestration_target": orchestration_target,
     }
+
+
+class LibraryBacklogTests(unittest.TestCase):
+    def test_library_backlog_resolves_from_its_own_checkout(self) -> None:
+        root = MODULE_PATH.parents[1]
+        registry = yaml.safe_load((root / "registry.yml").read_text(encoding="utf-8"))
+        library, = (row for row in registry["projects"] if row["project"] == "portfolio-prompts")
+        paths = registry["defaults"] | (library.get("deviations") or {})
+
+        # A checkout may have any directory name and no portfolio siblings.
+        self.assertEqual(paths["backlog"], "docs/backlog.md")
+        self.assertTrue((root / paths["backlog"]).is_file())
 
 
 class RegistryPresentationRoleTests(unittest.TestCase):

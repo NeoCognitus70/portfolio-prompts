@@ -1,66 +1,87 @@
 ---
-version: [REQUIRED: N]
-created: [REQUIRED: YYYY-MM-DDTHH:MMZ, when the plan was first presented]
-project: [REQUIRED: project folder name]
+version: 1
+created: YYYY-MM-DDTHH:MMZ
+updated: YYYY-MM-DDTHH:MMZ
+project: portfolio-prompts
 type: implementation-plan
-item: [REQUIRED: backlog ID, for example CDS-15]
-status: [REQUIRED: proposed | approved | implemented | superseded]
-approved: [REQUIRED once approved: YYYY-MM-DD, by whom, and the merge authority given; else "not yet"]
-delivered: [REQUIRED once implemented: PR number and squash commit; else "not yet"]
+item: item-reference
+status: proposed
+approved: in-progress
+delivered: pending
 language: en-GB
 ---
 
 <!--
-  AUDIENCE: The owner, engineers and AI agents working on the project.
-  PURPOSE:  Record an implementation plan as it was put for approval, the choices made, and what was delivered.
-  LOCATION: {project docs folder}/implementation-plans/YYYY-MM-DD_<item>-<slug>.md, with a row in that
-            folder's _index.md. {project docs folder} is whichever the project already uses (docs/ or
-            DOCS/); the registry's `implementation_plans` field names it.
-  TEMPLATE: templates/implementation-plan.template.md (portfolio root); copy it into the project's
-            {project docs folder}/templates/ on first use.
-  CONVENTION: portfolio-prompts/project-layout.md, Working norms (universal); adopted portfolio-wide
-            2026-10-06 from credit-dashboard-sut (its DR-041).
-  RULES:    Written before implementation starts. Once approved, the body is not edited to match the outcome;
-            the Outcome section is appended, and a changed plan is a new version (bump `version`, add a
-            'Changes in vN' line). Delete this comment from the written plan.
+Copy to docs/implementation-plans/YYYY-MM-DD_<item>-<slug>.md. Use UTC,
+replace the prompts and add a relative link to the adjacent _index.md.
+Keep earlier rows. Update the index and updated time at every transition.
+
+Before presentation use draft with both milestones pending. The header
+above is for presentation. Stop until the owner explicitly approves this
+version. Then set status to approved, quote the approval date as "YYYY-MM-DD"
+and add approved-by and merge-authority. Commit the decision and index first.
+Use in-progress for status and delivered when work starts. After acceptance,
+set status to implemented and quote the delivery date. Add delivered-by,
+pull-request and merge-commit when applicable. Explain any missing
+integration in Outcome. Keep language last.
+
+Recheck on start, resume, each iteration and before delegation. Hold work
+if approval is missing, withdrawn or superseded. For a material change
+retain this file and write a new _v2.md version (then _v3.md, and so on).
+Increment version and explain the changes. Use adjacent filenames in
+supersedes on the new plan and superseded-by on the superseded plan.
+Keep earned dates and seek fresh approval. Never transfer approval.
 -->
 
-# Implementation plan: [REQUIRED: item and title]
+# [Item and intended result]
 
-**Goal.** [REQUIRED: what the item achieves and which gate or rule it serves]
+**Goal.** [State who benefits and how to recognise success.]
+
+  - **Scope.** [What changes? What stays outside this decision?]
+  - **Acceptance.** [Which observable results are required?]
 
 ## Evidence gathered before planning
 
-[REQUIRED: spikes, surveys and checks run before writing the plan, with what each showed. Say where they ran
-and that they changed nothing in the repository.]
+[Record the inspected revision, decisions, current behaviour, read-only
+checks, exemptions, competing work and unresolved gaps.]
 
-| Finding | Consequence for the plan |
-|---|---|
-| [finding] | [consequence] |
+## Proposed design
+
+[Describe the change, interfaces, alternatives, risks and mitigations.]
 
 ## Steps
 
-[REQUIRED: numbered, specification first. Name every file to create or change, every pin, every check.]
-
-1. [step]
+1. [Identify the governing records and review any specification change first.]
+2. [List files, dependencies, versions and ordered edits.]
+3. [State the conditions that require a pause or a new decision.]
 
 ## Verification
 
-[REQUIRED: the checks and probes that will show the work is done, including at least one that must fail.]
+[Run the registry renderer check, library integrity and Python unit tests.
+Distinguish workspace-only checks and confirm the Node tests ran.]
+[Include a negative control that must fail and recover. Repeat the checks
+on the merged revision and any published output.]
 
 ## Delivery
 
-[REQUIRED: branch, PRs, who merges, and any follow-up in other repositories.]
+[Name the branch, review boundaries, evidence and handover. Each merge
+requires its own owner decision.]
+
+## Rollback
+
+[Describe reversal, retained history and checks for recovery.]
 
 ## Decisions put to the owner
 
-[REQUIRED: each choice with its options and the recommendation; then the owner's answer.]
+  - **[Question?]** [Options, recommendation, decision and date.]
 
-| Decision | Options | Recommended | Owner's answer |
-|---|---|---|---|
-| [decision] | [options] | [option] | [answer, date] |
+## Owner authorisation
+
+[Stop here until approval. Record the owner role, date, version, scope and
+merge limits. Keep the original decision privately and use a quoted role
+summary in a public record.]
 
 ## Outcome
 
-[Appended after delivery: what was delivered, where it differed from the plan and why, and links to the
-implementation log, PRs and commits.]
+[Append dated results, commits, PRs, evidence links, deviations, skipped
+checks and outstanding actions. Preserve the original design.]
