@@ -515,8 +515,6 @@ projects:
     presentation_role: methodology
     orchestration_target: false
     single_project_prompts_ok: true
-    deviations:
-      backlog: portfolio-prompts/docs/backlog.md
     gates: ["python tools/check-library.py"]   # PP-15 self-gate (docs-only; no build)
     notes: >-
       The prompt library itself. Single-project prompts (`resume-session`, `derive-worklist`,

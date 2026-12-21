@@ -1,7 +1,7 @@
 ---
-version: 100
+version: 102
 created: 2026-06-11T19:09Z
-updated: 2026-12-14T21:36Z
+updated: 2026-12-21T16:03Z
 project: portfolio-prompts
 type: guide
 language: en-GB
@@ -60,7 +60,7 @@ required, the agent must ask, never guess.
 | `credit-dashboard-sut` | GBrooks1970/credit-dashboard-sut | Closed 2026-10-23: Phase 5 complete (exit gate met 2026-10-20, DR-067), independently reviewed (CDS-38, CDS-48; DR-065, DR-068); all 30 bug flags caught, visual regression on Linux CI, the Serenity report published beside the board | Showcase | Fictional UK credit-health dashboard (ScoreHarbour) built as a system under test, specification first: one OpenAPI contract drives an ASP.NET Core minimal API, a React UI, a Prism mock and a Serenity/JS harness from one Gherkin store (73 scenarios; every business rule tagged). Phase 0 accepted 2026-10-05 (DR-038) and lifted from the frozen project-specs/ pack. Phase 1 closed 2026-10-07: a pinned Prism mock serves all 36 contract operations, a typed TypeScript client is generated from the contract, and a Kanban board is drift-checked, all in CI. Phase 2 exit gate met 2026-10-07 (DR-049) after three independent re-review passes. Phase 3 exit gate met 2026-10-10 (DR-058): an ASP.NET Core minimal API on .NET 10 serves all 36 contract operations from an in-memory store (7 test control, 29 business), validating every request against the contract at the edge (DR-050) and every served response in its own tests; the business and profile rules are a pure C# library tagged by rule ID (234 tests) and the service has 309 tests (DR-051 to DR-055). Schemathesis 4.29.4 runs clean against the live service on every commit (CDS-23, DR-056), and a standalone Serenity/JS harness runs the 59 @api scenarios against it with every response validated against the contract (CDS-22, DR-057). The gate is recorded in decision brief 10 with its exceptions listed. Phase 4 exit gate met 2026-10-13 (DR-063, decision brief 12): a React 19 UI (Vite, TypeScript, React Router) is served by the service, and all 41 @ui scenarios (51 executions) run against it through the same Serenity/JS harness and Gherkin store, with 135 component tests and an axe-core scan of 37 pages and states with zero violations (WCAG 2.0 to 2.2 A and AA), the three layouts checked, and a separate CI job; the 59 @api scenarios still run in the fourteen-step gate. The gate is recorded with its exceptions listed. The independent review of the UI and harness (CDS-38, closed 2026-10-18, DR-065) ran two fresh-context rounds and its fixes are merged: every response object in the contract is closed, and at the close of the flags (CDS-42) the service has 437 tests, the rules 239 and the UI 208 component tests, with 60 @api and 59 @ui executions, 124 axe-core scans, 288 layout checks and 32 visual screenshots. The details-edit request body is typed per field in contract v16 (CDS-28), the remaining Phase 2 review Notes were closed in CDS-24, and the Kanban board is published on GitHub Pages (CDS-30). Phase 5 (defects and evidence) is complete: the flag mechanism and proof runner (CDS-39) and all 30 bug flags (CDS-40 to CDS-42) are done, and npm run check:bug-flags catches 30 of 30 for the stated reason (7 API flags, plural, 11 UI display and semantics flags and 11 behaviour flags, two of them in the service); visual regression (CDS-43) is done: 32 screenshots at 375 and 1280 px in the light and dark theme are compared with baselines made on Linux CI, and two flags are each also caught by one image; the Serenity report of the scenario runs (119 test cases, all passing) is published at /report/ beside the Kanban board on GitHub Pages, built by CI from the runs that gate each pull request (CDS-44, DR-066); the Phase 5 exit gate was met on 20 October 2026 (CDS-45, DR-067, decision brief 14) with its exceptions recorded, and an independent review of the Phase 5 additions (CDS-48: two blind reviewers, five slices of fixes, a confirmation pass that found and fixed a regression of the author's own, and a second round of fixes; DR-068) is done, with its known limits recorded. The project was closed on 23 October 2026 (terminal handover v22, FINAL); the stretch profile pages and the container image are deferred and no successor session is expected. Gates: `npm ci && npm run verify`. Deviations: backlog `DOCS/backlog.md`, adr `DOCS/decision-register.md`, implementation-logs `DOCS/implementation-logs/`, implementation-plans `DOCS/implementation-plans/`. |
 | `azure-dotnet-platform` | GBrooks1970/azure-dotnet-platform | Milestone A1 (remote state and pipeline identity) in progress: bootstrap Terraform and the infrastructure gate merged; first Azure apply and pipeline run wait on the owner's sign-in; A0 owner steps (Azure DevOps grant, budget) open; repository private | Hidden | Project A of the skill-gap plan (portfolio-docs/project-discovery/PORTFOLIO_SKILL_GAP_PROJECT_PLANS_v2_2026-11-02.md): a tested .NET 10 API deployed to Azure Container Apps by Azure Pipelines YAML, with Terraform (plan on PR, apply after approval), Key Vault, Entra ID and OpenTelemetry to Grafana Cloud. The system under test is an image built from a pinned commit of the closed credit-dashboard-sut, which has no release tag (ADR 0002). Private until it has evidence to publish. The A0 gate checks the pinned tool versions in versions.md (azure-dotnet-platform#2); the A1 gate checks the Terraform offline, with no Azure credentials (azure-dotnet-platform#5). Gates: `pwsh -NoProfile -File tools/check-versions.ps1`, `pwsh -NoProfile -File tools/check-infra.ps1`. |
 | `energy-supplier-portal-automation` | GBrooks1970/energy-supplier-portal-automation | Active (Tranche 1): Phases 0-3 delivered 2026-11-25; canonical docs/backlog.md v1 (PR #3) and Antigravity Gemini 4 v1 review (PR #4, Grade B-) merged 2026-12-14; ESP-MAINT-01 and review findings queued for Tranche 1 | Showcase | Seventeenth portfolio project (P-16). Contract-first UK renewable energy supplier SUT (C# / .NET 10 ASP.NET Core Minimal API + responsive React/Vite customer portal) paired with a plain @playwright/test + TypeScript suite across six projects (api, desktop-chromium, mobile-pixel, mobile-iphone, resilience, a11y) plus a k6 month-end surge script. Covers meter reading validation, integer-pence UK billing (5% domestic VAT), one-off payments, public postcode tariff quotes and Smart EV/Heat Pump switching, smart usage analytics, Direct Debit bounds, Solar Export / Feed-in Tariff (FiT) multipart photo MIME + magic-byte signature validation, local-only guarded fault injection (503, timeout, malformed-json, offline recovery), and 7-state zero-waiver WCAG A+AA accessibility checks. Phases 0-3 delivered and verified green in CI (18 .NET 10 tests, 42 Playwright tests). Gates: `npm run verify`. |
-| `portfolio-prompts` | NeoCognitus70/portfolio-prompts | Meta (self-onboarded) | Methodology | The prompt library itself. Single-project prompts (`resume-session`, `derive-worklist`, `loop-worklist`, `write-implementation-log`, `write-code-review`, `write-project-in-depth-report`) may target `PROJECT=portfolio-prompts`. Not a target of the orchestration fan-outs. Gates: `python tools/check-library.py`. Deviations: backlog `portfolio-prompts/docs/backlog.md`. |
+| `portfolio-prompts` | NeoCognitus70/portfolio-prompts | Meta (self-onboarded) | Methodology | The prompt library itself. Single-project prompts (`resume-session`, `derive-worklist`, `loop-worklist`, `write-implementation-log`, `write-code-review`, `write-project-in-depth-report`) may target `PROJECT=portfolio-prompts`. Not a target of the orchestration fan-outs. Gates: `python tools/check-library.py`. |
 <!-- REGISTRY:END -->
 
 > **Generated table — do not hand-edit.** The rows between the markers above are generated from
@@ -94,14 +94,41 @@ and the resting `swag-labs-handbuilt` repository for the companion
 
 ## Development Workflow
 
-Use the [backlog](docs/backlog.md) and [working agreement](project-layout.md#implementation-approval).
-For substantive work, save the design under `docs/implementation-plans/`, creating the
-directory and its `_index.md` on first use. A cross-repository plan may cover the library.
-Ask the owner for the full decision if its record is unavailable locally. Present the design,
-stop for explicit version approval and commit the decision before implementation. Revisit
-material changes. Run `python tools/check-library.py` and
-`python -m unittest discover -s tools/tests`. Request each merge separately. Record results
-and remaining work in the plan, backlog and handover. Plugin publication needs its own decision.
+  - **What governs this change?** Start with the [backlog](docs/backlog.md),
+    [working agreement](project-layout.md#implementation-approval) and
+    [plan index](docs/implementation-plans/_index.md). A cross-repository
+    decision may cover this library. If the original is unavailable locally,
+    ask the owner to confirm its version, scope and authority before acting.
+  - **Does it need a plan?** Record the reason for exempt work such as
+    investigation, planning or routine factual updates. For substantive
+    changes, copy the [template](docs/templates/implementation-plan.template.md)
+    into `docs/implementation-plans/`, index the proposal and present it in
+    full. Stop for explicit owner approval of that version.
+  - **May work proceed?** Record the owner role, date, scope and merge limits.
+    Commit the approved plan and index before implementation. Recheck at
+    start, on resume, each iteration and before delegation. Hold missing,
+    withdrawn or superseded approval. A material change requires a new
+    version, reciprocal links and fresh approval.
+  - **What proves delivery?** Run the checks below and keep evidence of
+    results and skips. Open a scoped draft and obtain a separate decision
+    for each merge. Recheck the integrated revision, then record outcomes
+    and remaining work in the plan, index, backlog and handover.
+    Plugin and package publication require separate authority.
+
+From the library root use Python 3.13 with the
+[pinned requirements](requirements-dev.txt) and Node available.
+
+```sh
+python tools/render-registry.py --check
+python tools/check-library.py
+python -m unittest discover -s tools/tests
+```
+
+Repeat in a standalone checkout and in the workspace. Name the checkout
+`portfolio-prompts` so it matches the plugin manifest. Only the workspace
+can check sibling folders and handover pairs. After editing
+[registry.yml](registry.yml), run `python tools/render-registry.py` to refresh
+the table above, then rerun the checks.
 
 ## Prompts
 
