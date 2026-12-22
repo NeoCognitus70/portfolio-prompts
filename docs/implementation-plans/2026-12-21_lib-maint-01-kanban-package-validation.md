@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-21T18:55Z
-updated: 2026-12-21T19:09Z
+updated: 2026-12-22T05:32Z
 project: portfolio-prompts
 type: implementation-plan
 item: LIB-MAINT-01
-status: in-progress
+status: implemented
 approved: "2026-12-21"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-22"
+delivered-by: Codex under owner authority
+pull-request: https://github.com/NeoCognitus70/portfolio-prompts/pull/164
+merge-commit: 58cbb3c42aa21ffc39d5d9df3a8b80ecc5ea6dcb
 language: en-GB
 ---
 
@@ -111,3 +114,31 @@ Approval commit `ac6169f` preceded implementation on `c93331c`.
   - Delivery remains in progress pending a separate owner merge decision
     and verification of both workflows on the integrated revision. Portfolio
     registration stays on hold.
+
+### 22 December 2026 · Verified delivery
+
+[PR #164](https://github.com/NeoCognitus70/portfolio-prompts/pull/164) merged at 05:11:38 UTC into
+[main `58cbb3c`](https://github.com/NeoCognitus70/portfolio-prompts/commit/58cbb3c42aa21ffc39d5d9df3a8b80ecc5ea6dcb). Both
+[final PR integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50877336593) and
+[package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50877336711) passed at `efc18e3`.
+
+  - **Scope.** All seven reviewed files matched the merge. The only extra
+    change from the reviewed head was the backlog from [#165](https://github.com/NeoCognitus70/portfolio-prompts/pull/165),
+    already present on the first parent `bfb86fb`. Release routing, tag checks,
+    credentials, permissions and mandatory package checks were unchanged.
+  - **Main.** [Integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685216) and
+    [package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685234) passed. On Linux,
+    Node 20.20.2 passed all 68 tests, including the symlink case. Packing
+    passed and both CLI names returned 0 on a clean board and 1 on drift.
+    The lookup confirmed `1.2.1` was already published, so the staging dry
+    run skipped. Neither tag-only step ran. Nothing was staged or released.
+  - **Local repeat.** Python 3.13.18 with the pinned dependencies passed
+    rendering, integrity and 54 tests in each checkout. The workspace ran
+    sibling and handover checks. The standalone clone and hosted integrity
+    run skipped those checks. Windows passed 67 Node tests with the symlink
+    test skipped for `EPERM`. The package contained the eight expected files.
+  - **Candidate control.** In a disposable copy, the registry lookup found
+    no `1.2.2`. The credential-free npm 11.21.3 dry run exited 0. The shell
+    propagated an injected exit 23 and returned 0 after restoration.
+  - **Decision.** The repair meets the acceptance criteria. Portfolio
+    registration stays on hold pending a separate owner decision.
