@@ -1,6 +1,8 @@
 # portfolio-prompts — Backlog
 
-**Version:** 37 — **PP-43 resolved (2026-12-21):** `portfolio-kanban-generator@1.2.1` is live on npm through staged publishing, and Saleor's CI gate prints its result and fails on a drifted board. ParaBank and bfx re-pins follow under P-13.
+**Version:** 38 — **PP-43 record corrected (2026-12-22):** the ParaBank and bfx gates were already on 1.2.1 when v37 said they were still on 1.2.0. Both re-pins merged on 2026-12-21 (ParaBank [#97](https://github.com/GBrooks1970/parabank-bank-automation/pull/97), bfx [#61](https://github.com/GBrooks1970/bfx-ws-screenplay/pull/61)). No status changes.
+
+**Previous version:** 37 — **PP-43 resolved (2026-12-21):** `portfolio-kanban-generator@1.2.1` is live on npm through staged publishing, and Saleor's CI gate prints its result and fails on a drifted board. ParaBank and bfx re-pins follow under P-13.
 
 **Previous version:** 36 — **PP-43 opened (2026-12-20):** the Kanban CLI exits 0 having done nothing when started through a symlink, so every Linux CI drift-gate was inert; fix and 1.2.1 release under the owner-approved P-13 plan v2. In progress.
 
@@ -130,7 +132,11 @@ review cycle that produced them (newest first) and in item order within each gro
 - Fix: [PR #158](https://github.com/NeoCognitus70/portfolio-prompts/pull/158), red then green. Tests-only commit `8932d2b` failed on Linux (publish run 50678850085, `not ok 22 - the CLI runs when started through a bin-style symlink`); after the fix both checks passed and the packaged step printed `kanban: in sync` and exited 1 on a drifted board under both bin names. Merged as `f59aab6`.
 - Release: direct publish was refused three times in run 50680280172 (E404 stale token, E403 no 2FA bypass, then `E_STAGE_REQUIRED`). [PR #159](https://github.com/NeoCognitus70/portfolio-prompts/pull/159) (`61b9fb1`) moved the tag run to `npm stage publish` (npm 11.21.3). Tag `kanban-v1.2.1` was moved to `61b9fb1`; run 50686223464 staged 1.2.1 (stage `ba891307-8999-4ac9-938a-0446cf2d8edb`, shasum `32c94dd5e5bda382e2715f19e2b436ea8bfbeece`). The owner approved it with 2FA; the registry shows 1.2.1 as `latest` from 2026-12-21T16:35:25Z with both bin names and the same shasum.
 - Consumer: Saleor [#35](https://github.com/GBrooks1970/saleor-graphql-automation/pull/35) pins 1.2.1. PR run 50848590715 printed `kanban: FAILED` on a one-byte board change; PR run 50848690396 and `main` run 50849611561 printed `kanban: in sync — 19 ticket(s), 1 In Progress / 18 Done.`
-- Not part of this item: the ParaBank and bfx gates still pin 1.2.0 and stay inert until re-pinned under P-13 stage 3R.
+- Not part of this item: the ParaBank and bfx re-pins, delivered under P-13 stage 3R.
+  **Correction (2026-12-22):** v37 said both gates still pinned 1.2.0. Both had moved to 1.2.1 on 2026-12-21:
+  - ParaBank [#97](https://github.com/GBrooks1970/parabank-bank-automation/pull/97) (`082098a`): the gate failed on a drifted board in run [50850070977](https://github.com/GBrooks1970/parabank-bank-automation/actions/runs/50850070977) and passed once restored in run [50850235582](https://github.com/GBrooks1970/parabank-bank-automation/actions/runs/50850235582).
+  - bfx [#61](https://github.com/GBrooks1970/bfx-ws-screenplay/pull/61) (`25a22a6`): the same proof in runs [50850398363](https://github.com/GBrooks1970/bfx-ws-screenplay/actions/runs/50850398363) and [50850679018](https://github.com/GBrooks1970/bfx-ws-screenplay/actions/runs/50850679018).
+  - `auth-separation` and `credit-dashboard-sut` were not re-pinned. They go to the P-13 go/no-go.
 
 ### From the 2026-11-02 current-CI reporting correction (PP-42)
 
