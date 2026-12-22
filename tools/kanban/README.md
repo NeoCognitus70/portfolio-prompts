@@ -169,10 +169,22 @@ workflow then runs the test suite, a packaged-CLI smoke test (the packed tarball
 throwaway project and run through `npx` under both bin names, failing on silence) and
 `npm stage publish --access public` (npm 11.21.3, pinned). Staging puts the version in the registry
 without making it public; it goes live only when a maintainer approves it with 2FA. The stage id
-is in the run's job summary. The same checks, with a dry run of the staging command instead of
-staging, run on pushes to `main` and on pull requests that touch the generator. It needs a
-repository secret **`NPM_TOKEN`**: an npm granular access token with read and write access to
-this package. Staging accepts any token type, so it needs no 2FA bypass.
+is in the run's job summary. Only the release step needs the **`NPM_TOKEN`** repository
+secret, a granular access token with read and write access to this package. Staging
+needs no 2FA bypass.
+
+On `main`, relevant pull requests and manual runs outside the release tags, the
+tests, packing and both CLI checks always run. The [registry check](ci/staging-check.mjs)
+then reads the public npm version history without credentials. See the job summary
+for the package version and decision.
+
+  - **Already published.** An exact, non-deprecated match skips only the staging
+    dry run. npm rejects an existing version even with `--dry-run`.
+  - **Unpublished.** A stable version missing from a valid history must pass
+    `npx --yes npm@11.21.3 stage publish --access public --dry-run`.
+  - **Uncertain.** A timeout after ten seconds, a registry error or inconsistent
+    data fails validation. Check the registry and manifest before retrying.
+    The `latest` tag alone cannot determine the result.
 
 ```bash
 # 1. bump tools/kanban/package.json "version", commit, merge to main

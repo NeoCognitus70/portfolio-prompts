@@ -8,8 +8,8 @@ name: Publish kanban generator
 #
 # On pushes to main, pull requests touching the generator, or manual workflow_dispatch,
 # runs the test suite, an npm pack dry-run and a packaged-CLI smoke test (PP-43) to provide
-# continuous package validation, including a dry run of the staging command. Only a kanban-v*
-# tag stages a release.
+# continuous package validation. Only unpublished candidates need the staging dry run.
+# Only a kanban-v* tag stages a release.
 #
 # Requires a repository secret NPM_TOKEN — an npm automation/publish token for an
 # account that owns the `portfolio-kanban-generator` name.
@@ -106,10 +106,15 @@ jobs:
             fi
           done
 
+      - name: Check published package version
+        id: registry
+        if: ${{ !startsWith(github.ref, 'refs/tags/kanban-v') }}
+        run: node ci/staging-check.mjs
+
       # npm stage needs npm 11.20 or later; the runner's bundled npm is 10.x. Pinned exactly.
       # 11.21.3 supports Node ^20.17.0. Staging takes any token type and needs no 2FA.
       - name: Dry-run the staged publish
-        if: ${{ !startsWith(github.ref, 'refs/tags/kanban-v') }}
+        if: ${{ !startsWith(github.ref, 'refs/tags/kanban-v') && steps.registry.outputs.decision != 'published' }}
         run: npx --yes npm@11.21.3 stage publish --access public --dry-run
 
       - name: Stage for publishing (approve with 2FA to release)
