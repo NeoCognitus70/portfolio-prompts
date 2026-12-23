@@ -1,6 +1,8 @@
 # portfolio-prompts — Backlog
 
-**Version:** 38 — **PP-43 record corrected (2026-12-22):** the ParaBank and bfx gates were already on 1.2.1 when v37 said they were still on 1.2.0. Both re-pins merged on 2026-12-21 (ParaBank [#97](https://github.com/GBrooks1970/parabank-bank-automation/pull/97), bfx [#61](https://github.com/GBrooks1970/bfx-ws-screenplay/pull/61)). No status changes.
+**Version:** 39 — **PP-44 opened (2026-12-23):** the Kanban `risk-block` adapter leaves out backlog items without warning when their heading does not match its pattern. Raised by portfolio decision brief 2, G3 option 1. Not started.
+
+**Previous version:** 38 — **PP-43 record corrected (2026-12-22):** the ParaBank and bfx gates were already on 1.2.1 when v37 said they were still on 1.2.0. Both re-pins merged on 2026-12-21 (ParaBank [#97](https://github.com/GBrooks1970/parabank-bank-automation/pull/97), bfx [#61](https://github.com/GBrooks1970/bfx-ws-screenplay/pull/61)). No status changes.
 
 **Previous version:** 37 — **PP-43 resolved (2026-12-21):** `portfolio-kanban-generator@1.2.1` is live on npm through staged publishing, and Saleor's CI gate prints its result and fails on a drifted board. ParaBank and bfx re-pins follow under P-13.
 
@@ -59,7 +61,7 @@ release `0.4.1` merged through PR #76, passed its exact-merge gate, was reinstal
 and produced no attributable warning in a fresh Codex process. The installed cache matches all 66
 release-bearing source files. The remaining icon warnings belong to the external bundled `spreadsheets`
 plugin.
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-23
 **Based on:** Second full library review ([`docs/library-review_2026-07-13.md`](library-review_2026-07-13.md)),
 whose theme is turning the prose registry into machine-readable config and packaging the prompts as
 portable skills, and its update review
@@ -88,7 +90,29 @@ test-automation projects, not the prompt library.
 
 ## Outstanding Items
 
-None. PP-00..PP-43 are resolved.
+PP-00..PP-43 are resolved. PP-44 is open.
+
+### PP-44: The Kanban generator leaves out backlog items without warning — Score: 14
+
+**Priority Score:** Security Impact (0) + Breakage Probability (8) + Maintenance Burden (6) = **14 points**
+**Status:** READY TO START. It needs its own approved plan, and a release the owner approves on npm.
+**Authority:** Raised under portfolio decision brief 2, G3 option 1, accepted by the owner on 2026-12-23. Until it is fixed, each new board's PR compares backlog items with cards by hand.
+
+**Problem:**
+The `risk-block` adapter (`tools/kanban/lib/adapters.mjs`, `ITEM_RE`) makes a card only from `#### Risk <ref>: <title> — Score: <n>`, or from a `Resolved` heading inside a resolved section. It ignores every other `####` heading. That is right for prose headings, but it also drops real items, and the drift-gate stays green because it compares the board with the same reading of the backlog. The generator fails only when it finds no tickets at all.
+
+Trial renders on 2026-12-23 with 1.2.1:
+- `tradeblotter-wpf-screenplay` gave 9 Done. It left out TB-07B, which was ready to start, because the heading `#### TB-07B: ... — Score: 15` has no word `Risk`. It left out three finished items for the same reason.
+- The same board showed Risk #8 as Done. Its status line, `COMPLETE (TB-08A); BLOCKED (TB-08B)`, holds two statuses and the adapter took the first.
+- `loan-origination-parity` left out resolved Risk #4, whose heading uses `·` instead of `:`.
+- `energy-supplier-portal-automation` left out the parked Toxiproxy item.
+
+**Success Criteria:**
+- [ ] A `####` heading that carries a `Score:` but makes no card is reported by name, and `--check` fails.
+- [ ] A status line that holds two different statuses is reported, and `--check` fails.
+- [ ] Prose `####` headings still make no card and no report.
+- [ ] The plan decides how to treat unscored items, such as the Loan and Energy headings above, which a `Score:` test alone would miss.
+- [ ] A test for each case fails on 1.2.1 first. The boards already pinned to 1.2.1 are rendered with the new version before release, and any new failure is listed.
 
 ---
 
@@ -97,12 +121,12 @@ None. PP-00..PP-43 are resolved.
 | Priority | Count | Status Distribution |
 |---|---|---|
 | HIGH (20–30) | 0 | — |
-| MEDIUM (10–19) | 22 | **22 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42, PP-43) — 0 open |
+| MEDIUM (10–19) | 23 | **22 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42, PP-43) — 1 open (PP-44) |
 | LOW (0–9) | 22 | **22 complete** (PP-01, PP-02, PP-06..PP-09, PP-11, PP-12, PP-17..PP-24, PP-27, PP-28, PP-29, PP-30, PP-35, PP-41) — 0 open |
-| **Total Outstanding** | **0** | — |
+| **Total Outstanding** | **1** | PP-44 ready to start |
 | Resolved | 44 | PP-00..PP-43 |
 
-**Outstanding, by suggested order:** None.
+**Outstanding, by suggested order:** PP-44.
 
 ---
 
