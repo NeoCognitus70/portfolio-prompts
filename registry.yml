@@ -160,12 +160,17 @@ projects:
       blocked_outcome_is_failure: false
       extended_tag_schedule: nightly
     notes: >-
-      In-repo `SPECIFICATION.md` is normative (SDD) — one SPEC unit at a time; feature file reviewed
+      In-repo `SPECIFICATION.md` is normative (SDD) - one SPEC unit at a time; feature file reviewed
       before framework code; deviations need an ADR change note. `test:smoke` hits the live public
       API; `environment-blocked` outcomes are platform maintenance, not failures; `@extended` runs
-      nightly only. The implementation Kanban board, generated from `docs/backlog.md` and
-      drift-gated in CI by a pinned `portfolio-kanban-generator`, is published at
-      https://gbrooks1970.github.io/bfx-ws-screenplay/.
+      nightly only. BFX-MAINT-01 (PR #62, 0f7d0c8, 2026-12-23; main ci run 51292165824 and Pages run
+      51292165742 green; pre-merge dispatched extended run 50917583345 passed 23/23) retired Node 20
+      (ADR-009, Node >=24), upgraded Cypress 16.6.0 and preprocessor 28.0.1, expanded unit tests to
+      199, moved LIVE-01 to Resolved Risks with a monitoring note, added weekly dependency-audit.yml,
+      and reduced DEP-03 to four dev-only moderate mocha@12 entries (sole open item). The
+      implementation Kanban board, generated from `docs/backlog.md` and drift-gated in CI by a
+      locally pinned `portfolio-kanban-generator@1.2.1`, is published at
+      https://gbrooks1970.github.io/bfx-ws-screenplay/. Latest handover is v13 in session-notes/.
 
   - project: orangehrm-pim-automation
     github: GBrooks1970/orangehrm-pim-automation
@@ -181,11 +186,15 @@ projects:
       notes: CI (Node 24.19.0) also builds Serenity living docs and deploys Pages
     notes: >-
       OrangeHRM PIM add-employee E2E (Serenity/JS + Playwright + Cucumber). Backlog is a simple
-      table (not the scored template) with zero outstanding: Items #1-#6, CODEX-01 to CODEX-13
-      and ORH-MAINT-01 to ORH-MAINT-03 are all closed. Item #4 retains an accepted demo-fixture
-      caveat but no required follow-up. ORH-MAINT-03 (false employee-row absence during a table
-      refresh) closed 2026-11-11 on main run 43099673702; handover v7 records the evidence.
-      Live docs: gbrooks1970.github.io/orangehrm-pim-automation.
+      table (not the scored template) with zero outstanding: Items #1-#6, CODEX-01 to CODEX-13,
+      ORH-MAINT-01 to ORH-MAINT-04, and ORH-CAND-01/02 are all closed. Item #4 retains an accepted
+      demo-fixture caveat but no required follow-up. ORH-MAINT-04 (PR #62, d5cb640, 2026-12-23; main
+      Docker e2e and deploy-pages run 51292265803 green, live Serenity Reports HTTP 200) aligned
+      Serenity/JS 3.50.0, Playwright 1.66.1 and @types/node 24.19.5 (0 npm advisories; CODEX-13 TS
+      <6.0.0 hold preserved), hardened smoke search/row-anchored actions/auth/ownership/report-data
+      contracts (78 unit + 11 Chromium UI contracts + 7/7 E2E), SHA-pinned Actions, and added weekly
+      dependency-audit.yml. Latest handover is v9 in session-notes/. Live docs:
+      gbrooks1970.github.io/orangehrm-pim-automation.
     docker:
       compose: [docker-compose.yml]
       notes: >-
@@ -343,18 +352,19 @@ projects:
       `features/`, three compliance documents, a database spec and a deployment-topology design doc --
       and the first commit is the spec set alone, so the repository itself is the evidence that
       specification preceded code. Since `ADR-0005` it also builds a **bounded slice**: one generated
-      501 server stub per contract, which is the one piece of evidence a contracts-only repository
-      cannot show. `AUTH-020` delivered AuthN's on 2026-08-17 -- generated in full and never
-      hand-edited, with CI regenerating and failing on any drift; `AUTH-021` and `AUTH-022` follow.
-      **Nothing behind the stubs is implemented** and the remaining 46 tickets are parked, so three
-      endpoints returning 501 must not be described as a working auth system. Read
-      `auth-separation_architecture_v1.md` before the three API
-      specs; without it they read as three unrelated documents. Cross-service state travels only via
-      the AsyncAPI events and there is no shared database -- both are spec constraints, not
-      preferences, and generated stubs are never hand-edited. The plan of record is
-      `auth-separation_implementation-kanban_v1.html`, a phased board of 51 AUTH-nnn tickets that opens
-      offline; `docs/backlog.md` owns ticket status while the Kanban owns ticket content. Definition of
-      done is the README's 10-item production-readiness checklist, which `ADR-0005` explicitly does not pursue. Deviations: gates and standing norms are pinned in `auth-separation/docs/project-contract.md`, the first-checked gate source.
+      501 server stub per contract (`AUTH-020`, `AUTH-021`, `AUTH-022` all complete), generated in
+      full and never hand-edited, with CI regenerating and reporting any drift. **Nothing behind the
+      stubs is implemented** and the remaining 46 tickets stay parked (`5 Done / 0 Ready / 46 Parked`),
+      so three endpoints returning 501 must not be described as a working auth system. Read
+      `auth-separation_architecture_v1.md` before the three API specs; cross-service state travels
+      only via AsyncAPI events and there is no shared database. `docs/backlog.md` owns ticket status
+      while `docs/kanban-content.json` owns ticket content for the published offline board at
+      https://gbrooks1970.github.io/auth-separation/. AS-11 (PR #27, 61e7e6e, 2026-12-23; main CI
+      run 51292200235 and Pages run 51292200387 green) fixed NSwag optional nullable DTO fidelity and
+      AuthZ subjects XOR schema (112 .NET 9 tests + 17 script tests, closing AS-C1), pinned local
+      `portfolio-kanban-generator@1.0.0`, cleared npm/NuGet audits to zero, SHA-pinned Actions, and
+      added weekly dependency-audit.yml while keeping `ADR-0005` unchanged. Latest handover is v9 in
+      session-notes/.
 
   - project: auth-separation-screenplay-poc
     github: GBrooks1970/auth-separation-screenplay-poc
@@ -369,31 +379,39 @@ projects:
       Thirteenth portfolio project and the portfolio's pedagogical multi-stack showcase of
       Specification-Driven Development (SDD) integrated with Behaviour-Driven Development (BDD) using
       the Screenplay design pattern. Demonstrates clean separation across Authentication (AuthN),
-      Authorisation (AuthZ), and User Profile APIs. A canonical set of human-readable BDD Gherkin
-      feature files in `features/` (30 scenarios across 9 files) serves as the single source of truth for
-      specifications and test execution. SUT implementation follows Strategy 3 (Specification-First
-      Monorepo with Phased Multi-Stack Parity). Phases 0-2 delivered: Phase 0 established OpenAPI 3.1 &
-      AsyncAPI 3.0 contract schemas and canonical BDD Gherkin suite; Phase 1 delivered the Node.js
-      reference SUT cluster with Swagger UI (/docs) and Promise-native TypeScript Screenplay test
-      harness (hand-baked-screenplay-pattern); Phase 2 delivered polyglot SUT expansion with Python
-      FastAPI AuthZ and C# .NET 9 ASP.NET Core User Profile services, verifying 100% contract
-      interchangeability with identical green test execution across both backend stacks.
+      Authorisation (AuthZ), and User Profile APIs (12 REST operations). A canonical set of BDD
+      Gherkin feature files in `features/` (48 scenarios across 9 files) plus 28 unit tests serves
+      as the single source of truth across both the Node.js reference cluster and the Polyglot
+      cluster (Python FastAPI AuthZ and C# .NET 9 ASP.NET Core User Profile). AUTH-POC-MAINT-02
+      (PR #37, 305a393, 2026-12-23; main CI run 51292128603 and Pages run 51292128547 green; live
+      API docs HTTP 200 at https://gbrooks1970.github.io/auth-separation-screenplay-poc/) cleared
+      all Node/Python/.NET 9 advisories to zero, added weekly dependency-audit.yml, hardened
+      fail-closed OpenAPI/docs/internal-route gates, and reconciled backlog v25 with zero open
+      items. Latest handover is v7 in session-notes/.
 
   - project: saleor-graphql-automation
     github: GBrooks1970/saleor-graphql-automation
-    status: active
+    status: resting
+    status_label: "Resting (SGR-MAINT-06 closed 2026-12-23; 20/20 Done)"
     presentation_role: showcase
     orchestration_target: true
     gates: ["npm run verify"]
     backlog_dialect: risk-block
     notes: >-
       Fourteenth portfolio project (P-12). Production-grade GraphQL e-commerce automation showcase
-      built on Saleor 3.23 (BSD-3-Clause) using the Screenplay Pattern, Serenity/JS, Cucumber, and
-      TypeScript. Demonstrates contract testing via GraphQL Inspector schema diff gates, stateful BDD
-      journeys across catalogue browsing, customer authentication, multi-line checkout, and staff
-      fulfilment, with read-only smoke safety profiles, Docker Compose SUT orchestration, and comprehensive
-      living documentation.
-      The implementation Kanban board, generated from `docs/backlog.md` and checked in CI by `npm run lint:kanban` with `portfolio-kanban-generator@1.2.1`, is published at https://gbrooks1970.github.io/saleor-graphql-automation/kanban/.
+      built on Saleor 3.23 (BSD-3-Clause) using the Screenplay Pattern, Serenity/JS 3.50, Cucumber
+      13, and TypeScript. Demonstrates contract testing via GraphQL Inspector schema diff gates,
+      stateful BDD journeys across catalogue browsing, customer authentication, multi-line checkout,
+      and staff fulfilment, with read-only smoke safety profiles, Docker Compose SUT orchestration,
+      and living documentation at https://gbrooks1970.github.io/saleor-graphql-automation/.
+      SGR-MAINT-06 (PR #37, 739ecdf, 2026-12-23; main CI run 51292234503 green, live Pages HTTP 200)
+      closed SGR-MAINT-02 Stage B, cleared npm audit to zero, added weekly dependency-audit.yml,
+      hardened smoke/contract/fulfilment/mock/NFR-1 latency gates (111 unit + 50 contract + 3 smoke
+      + 9 API), and transitioned the project to resting (20/20 Done). The implementation Kanban
+      board, generated from `docs/backlog.md` and checked in CI by `npm run lint:kanban` with local
+      `portfolio-kanban-generator@1.2.1`, is published at
+      https://gbrooks1970.github.io/saleor-graphql-automation/kanban/. Latest handover is v10 in
+      session-notes/.
     docker:
       compose: [docker/docker-compose.yml]
       compose_project: docker
