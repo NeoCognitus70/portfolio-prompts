@@ -467,6 +467,9 @@ projects:
       green on first attempt (2026-09-28). Backlog v8 has zero open and four resolved risks;
       Windows report-tooling maintenance merged in PR #21 as 71089ca on 2026-11-03, with all eight
       main CI jobs and the published parity evidence verified. Optional future work remains unpromoted.
+      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
+      `static` CI job by a pinned `portfolio-kanban-generator` (`npm run lint:kanban`), is
+      published at https://gbrooks1970.github.io/loan-origination-parity/kanban/.
 
   - project: credit-dashboard-sut
     github: GBrooks1970/credit-dashboard-sut
@@ -531,6 +534,7 @@ projects:
     status_label: "Resting (ESP-MAINT-01 closed 2026-12-21; Phases 0-3 + Tranche 1 review remediation delivered)"
     presentation_role: showcase
     orchestration_target: true
+    backlog_dialect: risk-block        # P-13 stage 4; parses 8/8 (6 Done / 2 Parked)
     gates: ["npm run verify"]
     notes: >-
       Seventeenth portfolio project (P-16). Contract-first UK renewable energy supplier SUT
@@ -547,6 +551,9 @@ projects:
       vulnerabilities, fail-closed audit tooling, weekly dependency-audit.yml, and standalone
       development workflow governance, leaving zero active open risks (ESP-DEPS-MAJORS recorded
       LOW deferred). Latest handover is v2 in session-notes/.
+      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
+      `verify` CI job by a pinned `portfolio-kanban-generator` (`npm run lint:kanban`), is
+      published at https://gbrooks1970.github.io/energy-supplier-portal-automation/.
 
   - project: portfolio-prompts
     github: NeoCognitus70/portfolio-prompts
