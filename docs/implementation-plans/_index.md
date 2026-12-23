@@ -1,7 +1,7 @@
 ---
-version: 16
+version: 17
 created: 2026-11-02T18:26Z
-updated: 2026-12-22T05:32Z
+updated: 2026-12-23T19:23Z
 project: portfolio-prompts
 type: implementation-plan-index
 language: en-GB
@@ -11,6 +11,7 @@ language: en-GB
 
 | Item | Plan | Status |
 |---|---|---|
+| AUTH-MAINT-01 | [Align Auth verification in the registry v1](2026-12-23_auth-maint-01-yamldotnet-and-verification.md) | approved by the project owner on 2026-12-23 with D1, D2 and D3. Delivery pending. |
 | LIB-MAINT-01 | [Kanban package validation after publication v1](2026-12-21_lib-maint-01-kanban-package-validation.md) | implemented. Approved by the project owner on 2026-12-21 with all three decisions. [#164](https://github.com/NeoCognitus70/portfolio-prompts/pull/164) verified at `58cbb3c` on 2026-12-22. [Integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685216) and [package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685234) passed. |
 | LIFECYCLE-P7-B4 | [Prompt library workflow and backlog resolution v1](2026-12-21_lifecycle-p7-b4-workflow.md) | implemented, approved by the project owner on 2026-12-21. Verified 2026-12-21 at `ae693ff` via [#160](https://github.com/NeoCognitus70/portfolio-prompts/pull/160). Owner exception limited to the existing-version npm dry run. |
 | LIFECYCLE-P7-B3 | [Sudoku plan path v1](2026-12-13_sudoku-plan-path.md) | Implemented. Batch 3 v1 approved 2026-12-10. Library scope confirmed and [PR #152](https://github.com/NeoCognitus70/portfolio-prompts/pull/152) verified on 2026-12-13 at `1aaebc9`. |
