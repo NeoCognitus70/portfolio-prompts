@@ -342,7 +342,7 @@ projects:
     presentation_role: methodology
     sdd: true
     orchestration_target: true
-    gates: ["npm run verify", "dotnet test AuthSeparation.sln", "npm run lint:generated"]
+    gates: ["npm run verify", "dotnet test AuthSeparation.sln", "npm run lint:generated", "npm run audit:deps"]
     notes: >-
       Twelfth portfolio project and the portfolio's Specification Driven Development exemplar: a
       complete, technology-agnostic spec set for separating authentication (AuthN, PCI scope),

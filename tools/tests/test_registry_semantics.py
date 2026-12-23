@@ -41,6 +41,21 @@ class LibraryBacklogTests(unittest.TestCase):
         self.assertTrue((root / paths["backlog"]).is_file())
 
 
+class AuthSeparationGateTests(unittest.TestCase):
+    def test_registry_matches_auth_separation_contract(self) -> None:
+        root = MODULE_PATH.parents[1]
+        registry = yaml.safe_load((root / "registry.yml").read_text(encoding="utf-8"))
+        auth, = (row for row in registry["projects"] if row["project"] == "auth-separation")
+
+        # Keep the fallback usable without an Auth checkout. The contract takes precedence.
+        self.assertEqual(auth["gates"], [
+            "npm run verify",
+            "dotnet test AuthSeparation.sln",
+            "npm run lint:generated",
+            "npm run audit:deps",
+        ])
+
+
 class RegistryPresentationRoleTests(unittest.TestCase):
     def test_accepts_all_roles_independently_of_lifecycle(self) -> None:
         projects = [

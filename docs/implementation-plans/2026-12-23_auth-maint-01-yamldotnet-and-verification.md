@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-23T19:23Z
-updated: 2026-12-23T19:23Z
+updated: 2026-12-23T19:26Z
 project: portfolio-prompts
 type: implementation-plan
 item: AUTH-MAINT-01
-status: approved
+status: in-progress
 approved: "2026-12-23"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
@@ -64,4 +64,15 @@ the Auth repair.
 
 ## Outcome
 
-Pending implementation and verification.
+### 23 December 2026 · Review in progress
+
+  - Approval commit `0309dc9` preceded the changes in this repository.
+  - [Auth #30](https://github.com/GBrooks1970/auth-separation/pull/30) merged
+    at `aff8ae0`. [Main CI](https://github.com/GBrooks1970/auth-separation/actions/runs/51417751509)
+    and the [manual dependency audit](https://github.com/GBrooks1970/auth-separation/actions/runs/51417815238)
+    passed on that revision.
+  - The new test failed on the three-command registry and passed with
+    `npm run audit:deps` fourth. In a disposable clone, removing just that
+    command caused both the assertion and the README check to exit 1.
+    Restoring it returned both checks to exit 0.
+  - Owner merge approval and verification on the integrated revision remain pending.
