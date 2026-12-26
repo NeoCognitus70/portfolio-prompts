@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-26T20:13Z
-updated: 2026-12-26T20:19Z
+updated: 2026-12-26T21:03Z
 project: portfolio-prompts
 type: implementation-plan
 item: PP-44
-status: in-progress
+status: implemented
 approved: "2026-12-26"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-26"
+delivered-by: Claude Code under owner authority
+pull-request: https://github.com/NeoCognitus70/portfolio-prompts/pull/177
+merge-commit: 349040448c6cfaf4cf332061cbdf6508e3a5a24f
 language: en-GB
 ---
 
@@ -121,4 +124,17 @@ Each merge and the npm release still need the owner's separate word.
 
 ## Outcome
 
-Pending.
+Delivered on 2026-12-26. Generator 1.4.0 is on npm and checks the board in all seven `risk-block` projects.
+
+  - **Library.** [PR #177](https://github.com/NeoCognitus70/portfolio-prompts/pull/177) merged as `3490404`. Tag `kanban-v1.4.0` staged the release in run 52005136643, and the owner approved it. The published files match the tag.
+  - **Projects.** Seven PRs merged on the owner's word, "Merge all seven". Each `main` run passed and printed `kanban: in sync`. The [PP-44 record](../backlog.md) lists every PR, commit and run.
+  - **Tests.** The 19 fault tests failed on 1.3.0 code and pass on the change. All 108 generator tests passed in CI.
+  - **Fault in use.** A broken heading failed by name in all seven projects locally, and in TradeBlotter CI run 52006435379. 1.2.1 had accepted that same backlog and board. No board changed.
+
+Differences from the plan:
+
+  - **Two existing tests changed, not one.** A second test, in `status-table.test.mjs`, expected a heading with no `Score:` to be skipped in silence.
+  - **Pin tests.** Bitfinex and Saleor each assert the pinned version in a unit test, which now expects 1.4.0.
+  - **One line of a backlog changed.** TradeBlotter's backlog holds the regenerate command, so its version was updated. No backlog item changed.
+  - **ParaBank's README** already named 1.2.1, not 1.2.0 as step 7 said.
+  - **Dated records** that name an older version were left as written.
