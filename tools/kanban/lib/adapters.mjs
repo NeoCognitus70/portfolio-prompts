@@ -17,7 +17,7 @@
  *   - graph-derived (auth-table): the backlog authors Done/Parked but NOT
  *     Ready/Backlog; those are recomputed from the dependency graph by
  *     derive-status.mjs. This is the shipping path.
- *   - pre-classified (risk-block): the backlog authors the whole status directly
+ *   - pre-classified (risk-block, status-table): the backlog authors the whole status directly
  *     (a risk has no dependency edges, so "BLOCKED" is a human decision, not a
  *     graph property). Such an adapter emits a final `status` and the generator
  *     passes it through without graph recomputation.
@@ -104,6 +104,9 @@ export function authTable(text) {
  *   #### Risk #3: Title — Score: 21              -> RISK-3   (canonical template)
  *   #### Risk #2 (review #1): Title — Score: 12  -> RISK-2   (qualified variant)
  *   #### Risk PBR-07: Title — Score: 10          -> PBR-07   (explicit-id variant)
+ *   #### Risk AUTH-084: Title — Score: n/a       -> AUTH-084 (deliberately unscored)
+ * `Score: n/a` is for work nobody has assessed: the card has no score and takes its
+ * priority from the band heading alone. Leaving the marker out still makes no card.
  * Inside a `Resolved Risks` section a scoreless closure heading is also an item:
  *   #### Title ✅ Resolved 2026-08-07            -> RES-<slug of title>
  * Every other `####` heading — "Problem", "Impact Analysis", "Out of scope",
@@ -137,8 +140,8 @@ export function authTable(text) {
 
 const BAND_RE = /^#{2,3}\s+(HIGH|MEDIUM|LOW)\s+Priority\b/i;
 const RESOLVED_SECTION_RE = /^#{2,3}\s+Resolved\s+Risks?\b/i;
-/** `Risk <ref>: <title> — Score: <n>`; ref is `#N`, `#N (qualifier)` or an id. */
-const ITEM_RE = /^####\s+Risk\s+(#\s*\d+(?:\s*\([^)]*\))?|[A-Za-z][\w.-]*)\s*:\s*(.+?)\s*[—–-]\s*Score:\s*(\d+)\s*$/;
+/** `Risk <ref>: <title> — Score: <n>` or `Score: n/a`; ref is `#N`, `#N (qualifier)` or an id. */
+const ITEM_RE = /^####\s+Risk\s+(#\s*\d+(?:\s*\([^)]*\))?|[A-Za-z][\w.-]*)\s*:\s*(.+?)\s*[—–-]\s*Score:\s*(\d+|n\/a)\s*$/;
 /** Scoreless closure heading, only meaningful inside a Resolved Risks section. */
 const RESOLVED_ITEM_RE = /^####\s+(.+?)\s*(?:✅\s*)?Resolved\b.*$/;
 
@@ -209,7 +212,7 @@ export function riskBlock(text) {
     if (item) {
       const ref = item[1].replace(/\s+/g, '');
       const id = ref.startsWith('#') ? `RISK-${ref.slice(1).replace(/\(.*\)$/, '')}` : ref.toUpperCase();
-      marks.push({ i, id, title: item[2].trim(), score: Number(item[3]), band, resolved: inResolved });
+      marks.push({ i, id, title: item[2].trim(), score: item[3] === 'n/a' ? undefined : Number(item[3]), band, resolved: inResolved });
       continue;
     }
     if (inResolved && line.startsWith('#### ')) {
@@ -287,6 +290,152 @@ export function riskBlock(text) {
 }
 
 /**
+ * status-table (SHIPPING, PRE-CLASSIFIED).
+ *
+ * Reads a backlog that lists items in tables whose layouts differ but whose columns are
+ * named, and states its own totals (gb.automation.smoketests.sudoku.poc). An item table is
+ * any table whose header has `ID` and `Title`; every cell is found by column name, never
+ * by position. Status comes from `Status`, or, in an archive table, from the presence of
+ * a `Resolved` date column. An item that has no row is read from its detail record:
+ *   ### <ID>: <title>   followed by   **Status:** <word> ...
+ *
+ *   Open -> Backlog | In Progress -> In Progress | Resolved -> Done
+ *
+ * Open is not Ready: this backlog says only that an item is unfinished, not that anyone
+ * may start it. The same item may be listed more than once (a work table and the
+ * archive); the first row wins, later ones fill its gaps, and every mention must agree.
+ *
+ * The backlog's own `Status | Count` Summary table is required and is checked against
+ * what was read, so an item this adapter cannot see is an error rather than a missing
+ * card. All problems are reported together.
+ */
+const STATUS_COLUMN = { Open: 'Backlog', 'In Progress': 'In Progress', Resolved: 'Done' };
+const ITEM_ID = '[A-Z]+-\\d+(?:-[A-Z0-9]+)*';
+const DETAIL_RE = new RegExp(`^###\\s+(${ITEM_ID})\\s*[:·]\\s*(.+?)\\s*$`);
+
+/** Split a Markdown table row into trimmed cells; `\|` is a literal pipe. */
+function tableCells(line) {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/(?<!\\)\|$/, '')
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim().replace(/\\\|/g, '|'));
+}
+
+export function statusTable(text) {
+  const lines = text.split(/\r?\n/);
+  const isRule = (l) => /^\|[\s:|-]*-[\s:|-]*\|\s*$/.test(l ?? '');
+  const problems = [];
+  const items = new Map();
+  const summary = new Map();
+  let sawSummary = false;
+
+  /** Record one mention of an item, checking it against any earlier mention. */
+  const add = (where, id, authored, fields) => {
+    const known = items.get(id);
+    if (!known) {
+      items.set(id, { id, authored, where, fields });
+      return;
+    }
+    if (known.authored !== authored) {
+      problems.push(`${id}: ${known.where} says '${known.authored}' but ${where} says '${authored}'`);
+    }
+    for (const [k, v] of Object.entries(fields)) known.fields[k] ??= v;
+  };
+
+  const fieldsOf = (title, priority, stack) => ({
+    title,
+    ...(priority ? { priority: priority.toUpperCase() } : {}),
+    ...(stack ? { type: stack } : {}),
+  });
+
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!lines[i].startsWith('|') || !isRule(lines[i + 1])) continue;
+    const head = tableCells(lines[i]);
+    const isSummary = head.length === 2 && head[0] === 'Status' && head[1] === 'Count';
+    const isItems = head.includes('ID') && head.includes('Title');
+    const byStatus = head.includes('Status');
+    if (isItems && !byStatus && !head.includes('Resolved')) {
+      problems.push(`line ${i + 1}: item table has neither a Status nor a Resolved column`);
+    }
+    if (isSummary && sawSummary) problems.push(`line ${i + 1}: a second Summary table`);
+    if (isSummary) sawSummary = true;
+
+    let r = i + 2;
+    for (; r < lines.length && lines[r].startsWith('|'); r += 1) {
+      const cells = tableCells(lines[r]);
+      if (isSummary) {
+        summary.set(cells[0].replace(/\*/g, ''), (cells[1] ?? '').replace(/\*/g, ''));
+        continue;
+      }
+      if (!isItems) continue;
+      const id = cells[head.indexOf('ID')] ?? '';
+      const where = `line ${r + 1}`;
+      if (!new RegExp(`^${ITEM_ID}$`).test(id)) {
+        problems.push(`${where}: '${id}' is not an item id`);
+        continue;
+      }
+      if (cells.length !== head.length) {
+        problems.push(`${id}: ${where} has ${cells.length} cells, its header has ${head.length}`);
+        continue;
+      }
+      const cell = (name) => (head.includes(name) ? cells[head.indexOf(name)] : '');
+      const authored = byStatus ? cell('Status') : 'Resolved';
+      if (!Object.hasOwn(STATUS_COLUMN, authored)) problems.push(`${id}: ${where} has unknown status '${authored}'`);
+      if (!cell('Title')) problems.push(`${id}: ${where} has no title`);
+      add(where, id, authored, fieldsOf(cell('Title'), cell('Priority'), cell('Stack(s)')));
+    }
+    i = r - 1;
+  }
+
+  // Detail records: the only source for some items, and a cross-check for the rest.
+  for (let i = 0; i < lines.length; i += 1) {
+    const m = lines[i].match(DETAIL_RE);
+    if (!m) continue;
+    const label = {};
+    for (let j = i + 1; j < lines.length && !/^#{1,3}\s/.test(lines[j]); j += 1) {
+      const l = lines[j].match(/^\*\*(Status|Priority|Stack\(s\)):\*\*\s*(.+?)\s*$/);
+      if (l) label[l[1]] ??= l[2];
+    }
+    const where = `the detail record at line ${i + 1}`;
+    const word = label.Status?.match(/^(Open|In Progress|Resolved)\b/)?.[1];
+    if (word) {
+      add(where, m[1], word, fieldsOf(m[2], label.Priority?.match(/^\w+/)?.[0], label['Stack(s)']));
+    } else if (label.Status) {
+      problems.push(`${m[1]}: ${where} has unknown status '${label.Status}'`);
+    } else if (!items.has(m[1])) {
+      problems.push(`${m[1]}: ${where} has no status, and the item has no table row`);
+    }
+  }
+
+  const found = [...items.values()];
+  if (!sawSummary) {
+    problems.push("no Summary table ('Status | Count') to check the items against");
+  } else {
+    const expected = { Total: found.length };
+    for (const s of Object.keys(STATUS_COLUMN)) expected[s] = found.filter((t) => t.authored === s).length;
+    for (const [name, count] of Object.entries(expected)) {
+      const stated = summary.get(name);
+      if (stated !== String(count)) {
+        problems.push(`Summary table says ${name} is ${stated ?? 'missing'}, but ${count} item(s) were read`);
+      }
+    }
+  }
+
+  if (problems.length) {
+    throw new Error(`backlog dialect 'status-table' found ${problems.length} problem(s):\n  - ${problems.join('\n  - ')}`);
+  }
+  return found.map(({ id, authored, fields }) => ({
+    id,
+    ...fields,
+    blockedBy: [],
+    backlogStatus: authored === 'Resolved' ? 'Done' : authored === 'In Progress' ? 'Ready' : 'Backlog',
+    status: STATUS_COLUMN[authored],
+  }));
+}
+
+/**
  * Adapter registry. `graphDerived` decides whether derive-status.mjs recomputes
  * Ready/Backlog from the dependency graph (true) or the adapter's authored
  * `status` is passed through unchanged (false).
@@ -294,6 +443,7 @@ export function riskBlock(text) {
 export const ADAPTERS = {
   'auth-table': { parse: authTable, graphDerived: true },
   'risk-block': { parse: riskBlock, graphDerived: false },
+  'status-table': { parse: statusTable, graphDerived: false },
 };
 
 /**

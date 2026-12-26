@@ -28,6 +28,7 @@ FIXTURES = [
     ("auth-table", "demo", []),
     ("risk-block", "riskdemo", ["--dialect", "risk-block"]),
     ("risk-template", "templatedemo", ["--dialect", "risk-block"]),
+    ("status-table", "statusdemo", ["--dialect", "status-table"]),
 ]
 
 
