@@ -1,6 +1,8 @@
 # portfolio-prompts — Backlog
 
-**Version:** 40 — **PP-45 opened (2026-12-26):** a `status-table` format for the Sudoku backlog, and unscored `risk-block` items for `auth-separation`, as generator 1.3.0 under the approved P-13 stage 5 plan. In progress until 1.3.0 is on npm.
+**Version:** 41 — **PP-45 resolved (2026-12-26):** generator 1.3.0 is on npm, and the `auth-separation` and Sudoku CI gates are proven on it. The registry records both formats and the Sudoku board address. Only PP-44 is open.
+
+**Previous version:** 40 — **PP-45 opened (2026-12-26):** a `status-table` format for the Sudoku backlog, and unscored `risk-block` items for `auth-separation`, as generator 1.3.0 under the approved P-13 stage 5 plan. In progress until 1.3.0 is on npm.
 
 **Previous version:** 39 — **PP-44 opened (2026-12-23):** the Kanban `risk-block` adapter leaves out backlog items without warning when their heading does not match its pattern. Raised by portfolio decision brief 2, G3 option 1. Not started.
 
@@ -92,26 +94,7 @@ test-automation projects, not the prompt library.
 
 ## Outstanding Items
 
-PP-00..PP-43 are resolved. PP-44 and PP-45 are open.
-
-### PP-45: Read the Sudoku and auth-separation backlogs in the Kanban generator — Score: 12
-
-**Priority Score:** Security Impact (0) + Breakage Probability (5) + Maintenance Burden (7) = **12 points**
-**Status:** IN PROGRESS. Built; waiting for the merge, the `kanban-v1.3.0` tag and the owner's npm approval.
-**Authority:** Portfolio [P-13 stage 5 plan v1](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-26_p-13-stage-5-boards.md), J1 (a) and J2 (a), approved by Gary Brooks on 2026-12-26 ("Approve v1"). The plan is in [portfolio PR 457](https://github.com/GBrooks1970/test-automation-portfolio/pull/457) until that merges.
-
-**Problem:**
-Two projects are due a board in the shared generator, and 1.2.1 can read neither backlog. Sudoku lists its items in tables with nine column layouts. `auth-separation` is moving to `risk-block`, but its 51 tickets have no scores and its backlog refuses invented ones.
-
-**Success Criteria:**
-- [x] A `status-table` format reads item tables by column name, and detail records for items with no row. The Sudoku backlog at `3e728b8` gives 135 cards (1 Backlog, 134 Done), its own Summary total.
-- [x] It fails, naming the item, on an unknown status, a malformed row, mentions that disagree, or a count that differs from the Summary table.
-- [x] `Score: n/a` makes an unscored `risk-block` card. A heading with no `Score:` still makes no card.
-- [x] The 20 new tests failed on 1.2.1 first.
-- [x] The seven existing boards all print `in sync` under the new code.
-- [ ] `portfolio-kanban-generator@1.3.0` is on npm, and both projects' CI gates are proven on it.
-
----
+PP-00..PP-43 and PP-45 are resolved. PP-44 is open.
 
 ### PP-44: The Kanban generator leaves out backlog items without warning — Score: 14
 
@@ -142,12 +125,12 @@ Trial renders on 2026-12-23 with 1.2.1:
 | Priority | Count | Status Distribution |
 |---|---|---|
 | HIGH (20–30) | 0 | — |
-| MEDIUM (10–19) | 24 | **22 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42, PP-43) — 2 open (PP-44, PP-45) |
+| MEDIUM (10–19) | 24 | **23 complete** (PP-00, PP-03, PP-04, PP-05, PP-10, PP-13, PP-14, PP-15, PP-16, PP-25, PP-26, PP-31, PP-32, PP-33, PP-34, PP-36, PP-37, PP-38, PP-40, PP-42, PP-43, PP-45) — 1 open (PP-44) |
 | LOW (0–9) | 22 | **22 complete** (PP-01, PP-02, PP-06..PP-09, PP-11, PP-12, PP-17..PP-24, PP-27, PP-28, PP-29, PP-30, PP-35, PP-41) — 0 open |
-| **Total Outstanding** | **2** | PP-45 in progress; PP-44 ready to start |
-| Resolved | 44 | PP-00..PP-43 |
+| **Total Outstanding** | **1** | PP-44 ready to start |
+| Resolved | 45 | PP-00..PP-43, PP-45 |
 
-**Outstanding, by suggested order:** PP-45, PP-44.
+**Outstanding, by suggested order:** PP-44.
 
 ---
 
@@ -155,6 +138,30 @@ Trial renders on 2026-12-23 with 1.2.1:
 
 Resolved items are kept as a record that the gap existed, verbatim as last written, grouped by the
 review cycle that produced them (newest first) and in item order within each group.
+
+### From the 2026-12-26 P-13 stage 5 boards (PP-45)
+
+#### PP-45: Read the Sudoku and auth-separation backlogs in the Kanban generator — Score: 12 ✅ Resolved 2026-12-26
+
+**Priority Score:** Security Impact (0) + Breakage Probability (5) + Maintenance Burden (7) = **12 points**
+**Status:** RESOLVED 2026-12-26: `portfolio-kanban-generator@1.3.0` is live and both consuming repositories' CI gates are proven.
+**Authority:** Portfolio [P-13 stage 5 plan v1](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-26_p-13-stage-5-boards.md), J1 (a) and J2 (a), approved by Gary Brooks on 2026-12-26 ("Approve v1").
+
+**Problem:**
+Two projects are due a board in the shared generator, and 1.2.1 can read neither backlog. Sudoku lists its items in tables with nine column layouts. `auth-separation` is moving to `risk-block`, but its 51 tickets have no scores and its backlog refuses invented ones.
+
+**Success Criteria:**
+- [x] A `status-table` format reads item tables by column name, and detail records for items with no row. The Sudoku backlog at `3e728b8` gives 135 cards (1 Backlog, 134 Done), its own Summary total.
+- [x] It fails, naming the item, on an unknown status, a malformed row, mentions that disagree, or a count that differs from the Summary table.
+- [x] `Score: n/a` makes an unscored `risk-block` card. A heading with no `Score:` still makes no card.
+- [x] The 20 new tests failed on 1.2.1 first.
+- [x] The seven existing boards all print `in sync` under the new code.
+- [x] `portfolio-kanban-generator@1.3.0` is on npm, and both projects' CI gates are proven on it.
+
+**Evidence:**
+- Code: [PR #175](https://github.com/NeoCognitus70/portfolio-prompts/pull/175) (`2c3d819`). Tag `kanban-v1.3.0`; run 51970628453 staged the release and the owner approved it.
+- `auth-separation` [#33](https://github.com/GBrooks1970/auth-separation/pull/33) (`3e69401`): the gate failed on an edited card in run 51971580474 and passed once restored in run 51971811901. `main` run 51973422709 printed `kanban: in sync — 61 ticket(s), 15 Done / 46 Parked.`
+- Sudoku [#158](https://github.com/GBrooks1970/gb.automation.smoketests.sudoku.poc/pull/158) (`3caea06`): the gate failed on an edited card in run 51971818078 and passed once restored in run 51971931397. `main` run 51977235754 printed `kanban: in sync — 137 ticket(s), 1 Backlog / 136 Done.`
 
 ### From the 2026-12-20 P-13 drift-gate correction (PP-43)
 

@@ -46,7 +46,7 @@ defaults:
   # backlog plus an optional content override; a per-repo CI drift-gate runs the
   # generator with --check. A project overrides these in its `deviations:` block.
   override_path: docs/kanban-content.json       # optional per-project ticket-body override
-  backlog_dialect: auth-table                   # backlog adapter: auth-table (default) | risk-block
+  backlog_dialect: auth-table                   # backlog adapter: auth-table (default) | risk-block | status-table
 
   gate_cascade:                                 # first-hit-wins; mirrors project-layout.md
     - project_contract
@@ -132,6 +132,7 @@ projects:
     presentation_role: showcase
     multi_stack: true
     orchestration_target: true
+    backlog_dialect: status-table      # P-13 stage 5; reads 137/137 (1 Backlog / 136 Done)
     deviations:
       backlog: DOCS/.planning/backlog.md
       implementation_logs: DOCS/.implementation-logs/
@@ -146,11 +147,14 @@ projects:
         - { name: demoapp003, tool: specflow, language: csharp }
       parity_scripts: .batch/*.ps1
     notes: >-
-      Multi-stack POC with its own doc system. Reopened 2026-09-30 to deliver a three-stack parity evidence page (BACKLOG-075, DR-047), live the same day; BACKLOG-078 has since been resolved, CI was restored to green on 2026-11-06 (BACKLOG-082) and a weekly scheduled dependency audit was added (BACKLOG-083, DR-048). SUD-MAINT-02 (PR #153, 9a37126, 2026-12-21, main CI run 50838171000) resolved BACKLOG-103..111 (xWing/nakedPairs incremental peer invalidation, DEMOAPP003 Dockerfile, P-15 negative controls, Cucumber 13/ESLint 10, zero advisories across npm/pip/NuGet); BACKLOG-112 (SUD-MAINT-03) remains the sole open item. The three-Stack
+      Multi-stack POC with its own doc system. Reopened 2026-09-30 to deliver a three-stack parity evidence page (BACKLOG-075, DR-047), live the same day; BACKLOG-078 has since been resolved, CI was restored to green on 2026-11-06 (BACKLOG-082) and a weekly scheduled dependency audit was added (BACKLOG-083, DR-048). SUD-MAINT-02 (PR #153, 9a37126, 2026-12-21, main CI run 50838171000) resolved BACKLOG-103..111 (xWing/nakedPairs incremental peer invalidation, DEMOAPP003 Dockerfile, P-15 negative controls, Cucumber 13/ESLint 10, zero advisories across npm/pip/NuGet); BACKLOG-114 (PR #159, 7813a74, 2026-12-26) cleared an axios advisory; BACKLOG-112 (SUD-MAINT-03) remains the sole open item. The three-Stack
       deterministic solver includes Naked Pairs and X-Wing, while DEMOAPP001 also supplies the
       interactive tutor and puzzle generator. Browser-only visualisation evidence is published at
       https://gbrooks1970.github.io/gb.automation.smoketests.sudoku.poc/ and the three-stack parity evidence page, built by CI from each Stack's own results, at
-      https://gbrooks1970.github.io/gb.automation.smoketests.sudoku.poc/parity/. Latest handover is v10 in session-notes/. Run stack defaults inside
+      https://gbrooks1970.github.io/gb.automation.smoketests.sudoku.poc/parity/. The implementation Kanban
+      board (BACKLOG-113, DR-054, PR #158, 3caea06, 2026-12-26), generated from `DOCS/.planning/backlog.md` and drift-gated in the
+      `kanban` CI job by `portfolio-kanban-generator@1.3.0`, is published at
+      https://gbrooks1970.github.io/gb.automation.smoketests.sudoku.poc/kanban/. Latest handover is v10 in session-notes/. Run stack defaults inside
       the touched stack's directory, never at the repo root.
     docker:
       compose: [docker-compose.yml]
@@ -362,6 +366,7 @@ projects:
     presentation_role: methodology
     sdd: true
     orchestration_target: true
+    backlog_dialect: risk-block        # P-13 stage 5, ADR-0007; reads 61/61 (15 Done / 46 Parked)
     gates: ["npm run verify", "dotnet test AuthSeparation.sln", "npm run lint:generated", "npm run audit:deps"]
     notes: >-
       Twelfth portfolio project and the portfolio's Specification Driven Development exemplar: a
@@ -381,9 +386,11 @@ projects:
       while `docs/kanban-content.json` owns ticket content for the published offline board at
       https://gbrooks1970.github.io/auth-separation/. AS-11 (PR #27, 61e7e6e, 2026-12-23; main CI
       run 51292200235 and Pages run 51292200387 green) fixed NSwag optional nullable DTO fidelity and
-      AuthZ subjects XOR schema (112 .NET 9 tests + 17 script tests, closing AS-C1), pinned local
-      `portfolio-kanban-generator@1.0.0`, cleared npm/NuGet audits to zero, SHA-pinned Actions, and
-      added weekly dependency-audit.yml while keeping `ADR-0005` unchanged. Latest handover is v9 in
+      AuthZ subjects XOR schema (112 .NET 9 tests + 17 script tests, closing AS-C1), cleared npm/NuGet audits to zero, SHA-pinned Actions, and
+      added weekly dependency-audit.yml while keeping `ADR-0005` unchanged. `ADR-0007` (PR #33,
+      3e69401, 2026-12-26) moved the board to the shared `risk-block` format with a pinned
+      `portfolio-kanban-generator@1.3.0`: every status is now authored, so readiness is no longer derived
+      from dependencies, and the board adds the ten resolved `AS-nn` items to the 51 tickets. Latest handover is v9 in
       session-notes/.
 
   - project: auth-separation-screenplay-poc
