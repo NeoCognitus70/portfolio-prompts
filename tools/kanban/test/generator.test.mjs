@@ -218,3 +218,30 @@ test('risk-template: a template-shaped backlog generates a full board with no co
     s.cleanup();
   }
 });
+
+test('an item the adapter cannot read fails both modes, by name, and writes nothing (PP-44)', () => {
+  const s = stage('risk-template');
+  const args = ['--project', 'templatedemo', '--dialect', 'risk-block'];
+  try {
+    assert.equal(s.run([...args, '--check']), 0);
+    const board = readFileSync(s.board('templatedemo'), 'utf8');
+    const backlog = join(s.dir, 'docs', 'backlog.md');
+    const text = readFileSync(backlog, 'utf8');
+    const broken = text
+      .replace('#### Risk #1: Credentials', '#### TB-1: Credentials')
+      .replace('**Status:** BLOCKED', '**Status:** PAUSED');
+    assert.notEqual(broken, text);
+    writeFileSync(backlog, broken);
+    for (const mode of [['--check'], []]) {
+      s.lines.length = 0;
+      assert.equal(s.run([...args, ...mode]), 1);
+      const out = s.lines.join('\n');
+      assert.match(out, /kanban: FAILED/);
+      assert.match(out, /TB-1: Credentials/);
+      assert.match(out, /PAUSED/);
+    }
+    assert.equal(readFileSync(s.board('templatedemo'), 'utf8'), board);
+  } finally {
+    s.cleanup();
+  }
+});

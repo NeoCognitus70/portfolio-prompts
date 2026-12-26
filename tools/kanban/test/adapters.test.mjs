@@ -147,10 +147,11 @@ test('riskBlock: RECORDED is the accepted-risk terminal state, not open work', (
 test('riskBlock: RESOLVED does not collide with RECORDED', () => {
   // "RESOLVED" shares no word boundary with "RECORDED"; an outstanding-section item
   // marked RESOLVED is a bookkeeping error in that backlog (it belongs under
-  // Resolved Risks) and must NOT be silently reclassified as Parked here.
-  const [t] = riskBlock(`#### Risk PBR-07: Assertion raced the fetch — Score: 10
-**Status:** RESOLVED 2026-09-01 — the step now waits`);
-  assert.equal(t.status, 'Backlog');
+  // Resolved Risks). It is reported, never filed as Parked or as open work (PP-44).
+  const item = `#### Risk PBR-07: Assertion raced the fetch — Score: 10
+**Status:** RESOLVED 2026-09-01 — the step now waits`;
+  assert.throws(() => riskBlock(item), /line 1: .*RESOLVED.*belongs under 'Resolved Risks'/);
+  assert.equal(riskBlock(`### Resolved Risks\n${item}`)[0].status, 'Done');
 });
 
 test('parseBacklog: reports graphDerived per dialect', () => {
@@ -256,4 +257,59 @@ test('riskBlock: duplicate ids fail loudly rather than producing two cards', () 
     () => riskBlock('#### Risk #1: a — Score: 5\n#### Risk #1: b — Score: 6'),
     /duplicate ticket id/,
   );
+});
+
+// --- risk-block, items it cannot read (PP-44) --------------------------------
+// The drift-gate reads the backlog the same way the board does, so an item the
+// adapter skips is missing from both and the gate passes. Each case below made no
+// card, or a card in the wrong column, with no error in 1.3.0.
+const READABLE = `### HIGH Priority (Score: 20-30)
+
+#### Risk #1: Seen — Score: 21
+**Status:** READY TO START
+`;
+const item = (heading, status) => `${READABLE}\n${heading}\n**Status:** ${status}\n`;
+
+const UNREAD = [
+  ["a heading without the word Risk", item('#### TB-07B: Migrate — Score: 15', 'READY TO START'), /line 6: .*TB-07B: Migrate/],
+  ["a separator other than a colon", item('#### Risk #4 · Audit failures', 'READY TO START'), /line 6: .*Risk #4 · Audit failures/],
+  ["no Score marker", item('#### Risk #5: Unscored', 'READY TO START'), /line 6: .*Risk #5: Unscored/],
+  ["an unreadable heading with no status", `${READABLE}\n#### Optional proxy profile\n`, /line 6: .*Optional proxy profile/],
+  ["an unreadable heading in a resolved section", '### Resolved Risks\n\n#### Risk #4 · Audit failures\n', /line 3: .*Risk #4 · Audit failures/],
+  ["a scored heading outside the item sections", `${READABLE}\n## Later\n\n#### TB-9: Later — Score: 6\n`, /line 8: .*TB-9: Later/],
+  ["a heading with a status outside the item sections", `${READABLE}\n## Later\n\n#### Later\n**Status:** BLOCKED\n`, /line 8: .*Later/],
+  ["a scored heading at level 3", `${READABLE}\n### X-01: Wrong level — Score: 15\n`, /line 6: .*X-01: Wrong level/],
+  ["a scored heading at level 5", `${READABLE}\n##### Risk #6: Wrong level — Score: n/a\n`, /line 6: .*Risk #6: Wrong level/],
+  ["two statuses in different columns", item('#### Risk #8: Split — Score: 9', 'COMPLETE (TB-08A); BLOCKED (TB-08B)'), /line 6: .*Risk #8: Split.*COMPLETE.*BLOCKED/],
+  ["a negated status", item('#### Risk #9: Open — Score: 9', 'NOT COMPLETE'), /line 6: .*NOT COMPLETE/],
+  ["a status negated with yet", item('#### Risk #9: Open — Score: 9', 'NOT YET READY TO START'), /line 6: .*NOT YET READY/],
+  ["an incomplete status", item('#### Risk #9: Open — Score: 9', 'INCOMPLETE'), /line 6: .*INCOMPLETE/],
+  ["an unknown status", item('#### Risk #10: Held — Score: 9', 'PAUSED'), /line 6: .*PAUSED/],
+  ["two status lines", item('#### Risk #11: Twice — Score: 9', 'COMPLETE\n**Status:** COMPLETE'), /line 6: .*2 status lines/],
+];
+
+for (const [name, text, expected] of UNREAD) {
+  test(`riskBlock: reports ${name}`, () => {
+    assert.throws(() => riskBlock(text), expected);
+  });
+}
+
+test('riskBlock: reports every unread item at once', () => {
+  const text = `${item('#### TB-07B: Migrate — Score: 15', 'READY TO START')}\n#### Risk #10: Held — Score: 9\n**Status:** PAUSED\n`;
+  assert.throws(() => riskBlock(text), (e) => /found 2 problem/.test(e.message) && /TB-07B/.test(e.message) && /PAUSED/.test(e.message));
+});
+
+test('riskBlock: prose headings outside the item sections are not reported', () => {
+  const text = `${READABLE}\n### Owner decision gates\n\n#### OD-1 — Breadth — OWNER SELECTED OPTION A\n\nText.\n\n## Notes\n\n#### Out of scope\n`;
+  assert.deepEqual(riskBlock(text).map((t) => t.id), ['RISK-1']);
+});
+
+test('riskBlock: status words that lead to the same column do not conflict', () => {
+  const text = '### Resolved Risks\n\n#### Risk AS-1: Closed — Score: 9\n**Status:** ✅ COMPLETE — RESOLVED 2026-12-01\n';
+  assert.equal(riskBlock(text)[0].status, 'Done');
+});
+
+test('riskBlock: an item with no status line keeps its documented default', () => {
+  assert.equal(riskBlock('#### Risk #1: Open — Score: 9\n')[0].status, 'Backlog');
+  assert.equal(riskBlock('### Resolved Risks\n\n#### Risk #1: Shut — Score: 9\n')[0].status, 'Done');
 });
