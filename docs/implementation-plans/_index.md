@@ -1,7 +1,7 @@
 ---
-version: 18
+version: 20
 created: 2026-11-02T18:26Z
-updated: 2026-12-23T19:49Z
+updated: 2026-12-26T20:19Z
 project: portfolio-prompts
 type: implementation-plan-index
 language: en-GB
@@ -11,6 +11,7 @@ language: en-GB
 
 | Item | Plan | Status |
 |---|---|---|
+| PP-44 | [Report backlog items the Kanban generator cannot read v1](2026-12-26_pp-44-report-unread-backlog-items.md) | approved by Gary Brooks on 2026-12-26 with K1 (a) and K2 (a) |
 | AUTH-MAINT-01 | [Align Auth verification in the registry v1](2026-12-23_auth-maint-01-yamldotnet-and-verification.md) | implemented on 2026-12-23. Owner approved v1 with D1, D2 and D3 on 2026-12-23. [Auth #31](https://github.com/GBrooks1970/auth-separation/pull/31) (`f2936aa`) and [Library #171](https://github.com/NeoCognitus70/portfolio-prompts/pull/171) (`982d28f`) [verified](2026-12-23_auth-maint-01-yamldotnet-and-verification.md#verified-delivery-on-23-december-2026). |
 | LIB-MAINT-01 | [Kanban package validation after publication v1](2026-12-21_lib-maint-01-kanban-package-validation.md) | implemented. Approved by the project owner on 2026-12-21 with all three decisions. [#164](https://github.com/NeoCognitus70/portfolio-prompts/pull/164) verified at `58cbb3c` on 2026-12-22. [Integrity](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685216) and [package validation](https://github.com/NeoCognitus70/portfolio-prompts/actions/runs/50978685234) passed. |
 | LIFECYCLE-P7-B4 | [Prompt library workflow and backlog resolution v1](2026-12-21_lifecycle-p7-b4-workflow.md) | implemented, approved by the project owner on 2026-12-21. Verified 2026-12-21 at `ae693ff` via [#160](https://github.com/NeoCognitus70/portfolio-prompts/pull/160). Owner exception limited to the existing-version npm dry run. |
