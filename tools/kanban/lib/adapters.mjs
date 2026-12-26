@@ -106,11 +106,19 @@ export function authTable(text) {
  *   #### Risk PBR-07: Title — Score: 10          -> PBR-07   (explicit-id variant)
  *   #### Risk AUTH-084: Title — Score: n/a       -> AUTH-084 (deliberately unscored)
  * `Score: n/a` is for work nobody has assessed: the card has no score and takes its
- * priority from the band heading alone. Leaving the marker out still makes no card.
+ * priority from the band heading alone.
  * Inside a `Resolved Risks` section a scoreless closure heading is also an item:
  *   #### Title ✅ Resolved 2026-08-07            -> RES-<slug of title>
- * Every other `####` heading — "Problem", "Impact Analysis", "Out of scope",
- * "Implementation acceptance criteria" — matches neither form and is ignored.
+ *
+ * A heading that matches neither form is never skipped if it looks like an item (PP-44).
+ * The drift-gate reads the backlog this same way, so a skipped item would be missing from
+ * board and check alike. These are errors, all reported together with their line numbers:
+ *   - any `####` heading inside a priority band or a `Resolved Risks` section, which run to
+ *     the next heading of level 1 to 3;
+ *   - elsewhere, a `####` heading with a `Score:` or a `**Status:**` line;
+ *   - a heading of level 3, 5 or 6 that ends in a `Score:` marker.
+ * Prose `####` headings ("Out of scope", "Validation and closure criteria") belong outside
+ * those sections, where they are ignored.
  *
  * Priority band comes from the enclosing `### HIGH|MEDIUM|LOW Priority` heading,
  * falling back to the score (>=20 HIGH, >=10 MEDIUM, else LOW) so a band is
@@ -125,8 +133,10 @@ export function authTable(text) {
  * Status vocabulary -> column (pre-classified pass-through):
  *   COMPLETE -> Done | IN PROGRESS -> In Progress
  *   READY TO START (or READY START) -> Ready | BLOCKED -> Backlog
- *   RECORDED -> Parked
+ *   RECORDED -> Parked | RESOLVED -> Done, inside a resolved section only
  * A resolved-section entry is Done. An item with no Status line is Backlog.
+ * A status is an error if its words lead to different columns, negate a known word, or
+ * include none, or if the item has more than one Status line.
  *
  * RECORDED is the accepted-risk terminal state: the risk was asserted and
  * consciously not accommodated, so it is closed to work but is not a delivery.
@@ -144,6 +154,43 @@ const RESOLVED_SECTION_RE = /^#{2,3}\s+Resolved\s+Risks?\b/i;
 const ITEM_RE = /^####\s+Risk\s+(#\s*\d+(?:\s*\([^)]*\))?|[A-Za-z][\w.-]*)\s*:\s*(.+?)\s*[—–-]\s*Score:\s*(\d+|n\/a)\s*$/;
 /** Scoreless closure heading, only meaningful inside a Resolved Risks section. */
 const RESOLVED_ITEM_RE = /^####\s+(.+?)\s*(?:✅\s*)?Resolved\b.*$/;
+
+/** Status words in precedence order; words that share a column may appear together. */
+const STATUS_WORDS = [
+  { re: /\bCOMPLETE\b/, status: 'Done', backlogStatus: 'Done' },
+  { re: /\bIN\s+PROGRESS\b/, status: 'In Progress', backlogStatus: 'Ready' },
+  { re: /\bREADY(?:\s+TO)?\s+START\b/, status: 'Ready', backlogStatus: 'Ready' },
+  { re: /\bBLOCKED\b/, status: 'Backlog', backlogStatus: 'Backlog' },
+  { re: /\bRECORDED\b/, status: 'Parked', backlogStatus: 'Parked' },
+  { re: /\bRESOLVED\b/, status: 'Done', backlogStatus: 'Done', resolvedOnly: true },
+];
+const NEGATED_RE = /\bINCOMPLETE\b|\bNOT\s+(?:YET\s+)?(?:COMPLETE|IN\s+PROGRESS|READY|BLOCKED|RECORDED|RESOLVED)\b/;
+const STATUS_LINE_RE = /^\*\*Status:\*\*/;
+
+/**
+ * Read an item's authored status, or say why it cannot be read.
+ * @returns {{status:string, backlogStatus:string} | {problem:string}}
+ */
+function readStatus(body, resolved) {
+  const statusLines = body.filter((l) => STATUS_LINE_RE.test(l));
+  if (statusLines.length === 0) {
+    return resolved ? { status: 'Done', backlogStatus: 'Done' } : { status: 'Backlog', backlogStatus: 'Backlog' };
+  }
+  if (statusLines.length > 1) return { problem: `has ${statusLines.length} status lines` };
+
+  const authored = statusLines[0].replace(STATUS_LINE_RE, '').trim();
+  const word = authored.toUpperCase();
+  if (NEGATED_RE.test(word)) return { problem: `status '${authored}' negates a status word` };
+  const hits = STATUS_WORDS.filter((w) => w.re.test(word));
+  if (hits.length === 0) return { problem: `status '${authored}' has no known status word` };
+  if (new Set(hits.map((h) => h.status)).size > 1) {
+    return { problem: `status '${authored}' holds statuses for different columns` };
+  }
+  if (!resolved && hits.every((h) => h.resolvedOnly)) {
+    return { problem: `status '${authored}' belongs under 'Resolved Risks'` };
+  }
+  return { status: hits[0].status, backlogStatus: hits[0].backlogStatus };
+}
 
 /** Stable, readable id for a resolved entry that carries no explicit risk ref. */
 function slugId(title) {
@@ -188,26 +235,37 @@ function labelBlock(lines, label) {
 
 export function riskBlock(text) {
   const tickets = [];
+  const problems = [];
   const seen = new Set();
   const lines = text.split(/\r?\n/);
+  /** Lines after a heading, up to the next heading of any level. */
+  const bodyOf = (i) => {
+    let stop = i + 1;
+    while (stop < lines.length && !/^#{1,6}\s/.test(lines[stop])) stop += 1;
+    return lines.slice(i + 1, stop);
+  };
 
   // Index every item heading first, so a body is exactly the lines up to the next heading.
   const marks = [];
   let band;
   let inResolved = false;
+  let inItemSection = false; // ends at the next heading of level 1 to 3; band and inResolved do not
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     const bandMatch = line.match(BAND_RE);
     if (bandMatch) {
       band = bandMatch[1].toUpperCase();
       inResolved = false;
+      inItemSection = true;
       continue;
     }
     if (RESOLVED_SECTION_RE.test(line)) {
       inResolved = true;
       band = undefined;
+      inItemSection = true;
       continue;
     }
+    if (/^#{1,3}\s/.test(line)) inItemSection = false;
     const item = line.match(ITEM_RE);
     if (item) {
       const ref = item[1].replace(/\s+/g, '');
@@ -220,28 +278,24 @@ export function riskBlock(text) {
       if (res) {
         const title = res[1].replace(/[—–-]\s*$/, '').trim();
         marks.push({ i, id: slugId(title), title, score: undefined, band: undefined, resolved: true });
+        continue;
       }
+    }
+    const looksLikeItem = /^####\s/.test(line)
+      ? inItemSection || /\bScore:/i.test(line) || bodyOf(i).some((l) => STATUS_LINE_RE.test(l))
+      : /^#{3,6}\s.*\bScore:\s*(?:\d+|n\/a)\s*$/i.test(line);
+    if (looksLikeItem) {
+      problems.push(
+        `line ${i + 1}: '${line.trim()}' makes no card — write it as '#### Risk <ref>: <title> — Score: <n>' ` +
+          '(or n/a), or move prose out of the priority and resolved sections',
+      );
     }
   }
 
-  for (let n = 0; n < marks.length; n += 1) {
-    const m = marks[n];
-    // Body runs to the next heading of any level, or the next item, whichever comes first.
-    let stop = n + 1 < marks.length ? marks[n + 1].i : lines.length;
-    for (let j = m.i + 1; j < stop; j += 1) {
-      if (/^#{1,6}\s/.test(lines[j]) && !/^\*\*/.test(lines[j])) { stop = j; break; }
-    }
-    const body = lines.slice(m.i + 1, stop);
-
-    const statusLine = body.find((l) => /^\*\*Status:\*\*/.test(l));
-    const word = statusLine ? statusLine.replace(/^\*\*Status:\*\*\s*/, '').trim().toUpperCase() : '';
-    let status = m.resolved ? 'Done' : 'Backlog';
-    let backlogStatus = m.resolved ? 'Done' : 'Backlog';
-    if (/\bCOMPLETE\b/.test(word)) (status = 'Done'), (backlogStatus = 'Done');
-    else if (/\bIN\s+PROGRESS\b/.test(word)) (status = 'In Progress'), (backlogStatus = 'Ready');
-    else if (/\bREADY(?:\s+TO)?\s+START\b/.test(word)) (status = 'Ready'), (backlogStatus = 'Ready');
-    else if (/\bBLOCKED\b/.test(word)) (status = 'Backlog'), (backlogStatus = 'Backlog');
-    else if (/\bRECORDED\b/.test(word)) (status = 'Parked'), (backlogStatus = 'Parked');
+  for (const m of marks) {
+    const body = bodyOf(m.i);
+    const { status, backlogStatus, problem: statusProblem } = readStatus(body, m.resolved);
+    if (statusProblem) problems.push(`line ${m.i + 1}: '${lines[m.i].trim()}' ${statusProblem}`);
 
     // Score may also be authored as "**Priority Score:** ... = **21 points**".
     let score = m.score;
@@ -266,9 +320,9 @@ export function riskBlock(text) {
       .map((x) => x[1]);
 
     if (seen.has(m.id)) {
-      throw new Error(
-        `backlog dialect 'risk-block' produced a duplicate ticket id '${m.id}' — ids must be unique; ` +
-          'give the risks distinct numbers or explicit ids.',
+      problems.push(
+        `line ${m.i + 1}: duplicate ticket id '${m.id}' — ids must be unique; ` +
+          'give the risks distinct numbers or explicit ids',
       );
     }
     seen.add(m.id);
@@ -285,6 +339,9 @@ export function riskBlock(text) {
       ...(description ? { description } : {}),
       ...(acceptance.length ? { acceptance } : {}),
     });
+  }
+  if (problems.length) {
+    throw new Error(`backlog dialect 'risk-block' found ${problems.length} problem(s):\n  - ${problems.join('\n  - ')}`);
   }
   return tickets;
 }

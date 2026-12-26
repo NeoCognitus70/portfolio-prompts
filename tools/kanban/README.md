@@ -19,10 +19,10 @@ source repo that hosts this directory stays private; only the npm package is pub
 
 ```bash
 # run straight from npm — no install, pinned to an exact version (for CI)
-npx --yes portfolio-kanban-generator@1.3.0 --check --dialect auth-table --project my-project
+npx --yes portfolio-kanban-generator@1.4.0 --check --dialect auth-table --project my-project
 
 # write / refresh the board (run from the project repo root)
-npx --yes portfolio-kanban-generator@1.3.0 --project my-project
+npx --yes portfolio-kanban-generator@1.4.0 --project my-project
 ```
 
 **Pin 1.2.1 or later.** Up to 1.2.0 the CLI did nothing when started through a symlink, which is
@@ -92,8 +92,8 @@ override):
   variants `Risk #N (qualifier): …` and `Risk <ID>: …`; inside a `Resolved Risks`
   section a scoreless `#### Title ✅ Resolved <date>` heading is also an item. Every
   form requires a `Score:` or the resolved section (`Score: n/a`, from 1.3.0, marks an
-  item as deliberately unscored; its priority then comes from the band heading alone), so prose `####` headings such as
-  "Out of scope" never become cards. `**Status:**` maps COMPLETE → Done,
+  item as deliberately unscored; its priority then comes from the band heading alone).
+  `**Status:**` maps COMPLETE → Done,
   IN PROGRESS → In Progress, READY TO START (or READY START) → Ready,
   BLOCKED → Backlog, RECORDED → Parked (the accepted-risk terminal state — asserted
   and consciously not accommodated, so closed to work but not a delivery);
@@ -104,6 +104,19 @@ override):
   read from the backlog itself — `**Problem:**` (plus `**Impact Analysis:**`) becomes
   the description and `**Success Criteria:**` checkboxes become acceptance — so a
   risk-scored project needs **no content override**.
+
+  From 1.4.0 it fails, naming each heading and its line, on an item it cannot read:
+
+  - **A heading that makes no card.** Every `####` heading inside a priority band or
+    `Resolved Risks` section must be an item. Elsewhere, a `####` heading is an error if it
+    has a `Score:` or a `**Status:**` line, and so is a level 3, 5 or 6 heading that ends in
+    a `Score:` marker. Keep prose such as "Out of scope" outside those sections, where it is
+    ignored.
+  - **A status it cannot place.** Words for different columns (`COMPLETE; BLOCKED`), a negated
+    word (`NOT COMPLETE`), no known word, or more than one status line. `RESOLVED` is Done,
+    and is accepted only under `Resolved Risks`.
+
+  An unscored `###` heading is not reported.
 
 - **status-table** (from 1.3.0, pre-classified): a backlog that lists items in tables with
   differing layouts and states its own totals. Any table whose header has `ID` and `Title`
@@ -199,8 +212,8 @@ for the package version and decision.
 ```bash
 # 1. bump tools/kanban/package.json "version", commit, merge to main
 # 2. cut the release
-git tag kanban-v1.3.0
-git push origin kanban-v1.3.0
+git tag kanban-v1.4.0
+git push origin kanban-v1.4.0
 # 3. approve the staged version (prompts for 2FA)
 npx npm@11.21.3 stage list portfolio-kanban-generator
 npx npm@11.21.3 stage approve <stage-id>

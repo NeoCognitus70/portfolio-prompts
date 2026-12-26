@@ -85,20 +85,18 @@ const UNSCORED = `### LOW Priority
 #### Risk AUTH-084: Assert readiness — Score: n/a
 
 **Status:** RECORDED
-
-#### Risk AUTH-085: No score marker
-
-**Status:** READY TO START
 `;
 
 test("riskBlock: 'Score: n/a' makes an unscored card whose band comes from the heading", () => {
   const cards = riskBlock(UNSCORED);
-  assert.equal(cards.length, 1, 'a heading with no Score marker is still not a card');
+  assert.equal(cards.length, 1);
   assert.equal(cards[0].id, 'AUTH-084');
   assert.equal(cards[0].title, 'Assert readiness');
   assert.equal(cards[0].priority, 'LOW');
   assert.equal(cards[0].status, 'Parked');
   assert.ok(!('score' in cards[0]));
+  // Leaving the marker out is not a way to say "unscored": it is reported (PP-44).
+  assert.throws(() => riskBlock(`${UNSCORED}\n#### Risk AUTH-085: No score marker\n`), /AUTH-085/);
 });
 
 test('riskBlock: an unscored item outside a band heading has no priority', () => {

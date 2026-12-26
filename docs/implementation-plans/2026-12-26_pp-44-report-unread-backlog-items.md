@@ -5,11 +5,11 @@ updated: 2026-12-26T20:19Z
 project: portfolio-prompts
 type: implementation-plan
 item: PP-44
-status: approved
+status: in-progress
 approved: "2026-12-26"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
