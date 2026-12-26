@@ -19,10 +19,10 @@ source repo that hosts this directory stays private; only the npm package is pub
 
 ```bash
 # run straight from npm — no install, pinned to an exact version (for CI)
-npx --yes portfolio-kanban-generator@1.2.1 --check --dialect auth-table --project my-project
+npx --yes portfolio-kanban-generator@1.3.0 --check --dialect auth-table --project my-project
 
 # write / refresh the board (run from the project repo root)
-npx --yes portfolio-kanban-generator@1.2.1 --project my-project
+npx --yes portfolio-kanban-generator@1.3.0 --project my-project
 ```
 
 **Pin 1.2.1 or later.** Up to 1.2.0 the CLI did nothing when started through a symlink, which is
@@ -47,7 +47,7 @@ node path/to/tools/kanban/generate-kanban.mjs --check --project my-project
 | `--backlog <path>` | `docs/backlog.md` | the backlog file |
 | `--override <path>` | `docs/kanban-content.json` | optional ticket-body override |
 | `--adr <dir>` | `docs/adr` | ADR directory, for citation resolution |
-| `--dialect <name>` | `auth-table` | backlog adapter: `auth-table` or `risk-block` |
+| `--dialect <name>` | `auth-table` | backlog adapter: `auth-table`, `risk-block` or `status-table` |
 | `--board <path>` | `{project}_implementation-kanban_v1.html` | output board |
 | `--title <text>` | `{project} — Implementation Kanban v1` | board heading |
 | `--cwd <dir>` | `process.cwd()` | base directory for all relative paths |
@@ -91,7 +91,8 @@ override):
   backlog template. Item headings are `#### Risk #N: title — Score: N` plus the
   variants `Risk #N (qualifier): …` and `Risk <ID>: …`; inside a `Resolved Risks`
   section a scoreless `#### Title ✅ Resolved <date>` heading is also an item. Every
-  form requires a `Score:` or the resolved section, so prose `####` headings such as
+  form requires a `Score:` or the resolved section (`Score: n/a`, from 1.3.0, marks an
+  item as deliberately unscored; its priority then comes from the band heading alone), so prose `####` headings such as
   "Out of scope" never become cards. `**Status:**` maps COMPLETE → Done,
   IN PROGRESS → In Progress, READY TO START (or READY START) → Ready,
   BLOCKED → Backlog, RECORDED → Parked (the accepted-risk terminal state — asserted
@@ -103,6 +104,15 @@ override):
   read from the backlog itself — `**Problem:**` (plus `**Impact Analysis:**`) becomes
   the description and `**Success Criteria:**` checkboxes become acceptance — so a
   risk-scored project needs **no content override**.
+
+- **status-table** (from 1.3.0, pre-classified): a backlog that lists items in tables with
+  differing layouts and states its own totals. Any table whose header has `ID` and `Title`
+  is read by column name. `Open` → Backlog, `In Progress` → In Progress, `Resolved` → Done;
+  an archive table with a `Resolved` date column counts as Done. An item with no row is
+  read from its `### <ID>: <title>` detail record. It fails, naming the item, on an unknown
+  status, a malformed row, mentions that disagree, or a count that differs from the
+  backlog's `Status | Count` Summary table, which is required. Cards are header-only
+  unless an override supplies a body.
 
 An adapter **fails loudly** on a backlog it cannot parse: parsing zero tickets is an
 error, never an empty success.
@@ -133,10 +143,10 @@ non-deterministic render. `--check` additionally fails on a missing or stale boa
 tools/kanban/
   generate-kanban.mjs        CLI: default writes/refreshes; --check is the drift-gate
   lib/derive-status.mjs      status derivation (verbatim rule) + stats recompute
-  lib/adapters.mjs           auth-table (graph-derived) + risk-block (pre-classified)
+  lib/adapters.mjs           auth-table (graph-derived) + risk-block, status-table (pre-classified)
   lib/override.mjs           override load/validation, content merge, ADR resolution
   lib/render.mjs             self-contained vanilla-JS board renderer + payload I/O
-  test/                      node:test suites + fixtures (auth-table, risk-block, risk-template)
+  test/                      node:test suites + fixtures (auth-table, risk-block, risk-template, status-table)
   DECISION-render-stack.md   D6 measurement and decision
 ```
 
@@ -189,8 +199,8 @@ for the package version and decision.
 ```bash
 # 1. bump tools/kanban/package.json "version", commit, merge to main
 # 2. cut the release
-git tag kanban-v1.2.1
-git push origin kanban-v1.2.1
+git tag kanban-v1.3.0
+git push origin kanban-v1.3.0
 # 3. approve the staged version (prompts for 2FA)
 npx npm@11.21.3 stage list portfolio-kanban-generator
 npx npm@11.21.3 stage approve <stage-id>
