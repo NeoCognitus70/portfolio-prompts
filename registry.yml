@@ -434,17 +434,21 @@ projects:
       - dotnet test tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj --configuration Release --filter TestCategory=Unit
     notes: >-
       C#/.NET 9 Windows desktop automation project. WPF trading blotter,
-      vendor-neutral driver contract with FlaUI.UIA3 and WinAppDriver adapters,
+      vendor-neutral driver contract with FlaUI.UIA3 and Appium WinCore adapters,
       Screenplay core, Reqnroll scenarios and a Windows CI gate (TB-01 to TB-08A
       complete; TB-MAINT-01 merged 2026-12-21 in PR #23 at a528f4c, Windows desktop
       CI run 50840724682 green with 100 default tests + 10 WinAppDriver BDD scenarios,
       root MIT LICENSE, 0 NuGet and 0 non-bundled npm advisories, and weekly
-      dependency-audit.yml). Open follow-up TB-07B tracks two owner-approved 14-day
-      policy exceptions (expiring 2026-12-29) for upstream-deprecated bundled
-      appium-windows-driver@6.3.1 advisories. Parked by owner decision (21 September
+      dependency-audit.yml). TB-07B (PR #25, 852f5c1, 2026-12-24; main CI run
+      51661343412 green, 98 default tests + 10 WinCore BDD scenarios) replaced the
+      deprecated appium-windows-driver with appium-wincore-driver@6.2.5 and removed both
+      dependency-audit exceptions. Parked by owner decision (21 September
       2026) until a licensed Ranorex SDK is available; TB-08B (native Ranorex adapter
       and three-driver comparison) remains open and blocked. Latest handover is v3 in
       session-notes/.
+      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
+      `kanban` CI job by `portfolio-kanban-generator@1.2.1`, is published at
+      https://gbrooks1970.github.io/tradeblotter-wpf-screenplay/.
 
   - project: loan-origination-parity
     github: GBrooks1970/loan-origination-parity
