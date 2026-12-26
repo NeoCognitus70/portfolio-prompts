@@ -62,18 +62,21 @@ projects:
   - project: magento-checkout-automation
     github: GBrooks1970/magento-checkout-automation
     status: resting
-    status_label: "Maintenance accepted 2026-11-09"
+    status_label: "Maintenance accepted 2026-12-26 (MAG-MAINT-09)"
     presentation_role: showcase
     reference: true
     gates: ["npm run verify"]
     orchestration_target: true
     notes: >-
-      Maintenance accepted 2026-11-09. Backlog v19 (2026-12-13) records zero authorised work and
-      five unauthorised candidates: MAG-MAINT-07 (MEDIUM, CI preflight and Serenity JSON count
-      guards) plus MAG-MAINT-03, MAG-MAINT-04, MAG-MAINT-06 and MAG-MAINT-08 (LOW). MAG-MAINT-01
-      and MAG-MAINT-02 are resolved. Main runs 42717430993 (2026-11-09) and 48335539543
-      (2026-12-09) passed audit, required Chromium, Firefox and Pages; WebKit passed 11/12 and
-      remains exploratory under Item #15. Latest handover is v25 in session-notes/.
+      Maintenance accepted 2026-12-26. MAG-MAINT-09 (PR #80, 2ae5644, 2026-12-26; exact-head
+      main e2e run 51967316180 green incl. Dockerised Magento 2.4.8 Chromium E2E 12/12 and
+      deploy-pages, live Serenity Reports HTTP 200) closed all five candidates (MAG-MAINT-03, 04,
+      06, 07, 08) and all nine Antigravity_Gemini_4_v1 findings, aligned Serenity/JS 3.50.0,
+      Playwright 1.66.1, Cucumber 13.3.0 and Node 24 (.nvmrc) (0/0 audit), added weekly
+      dependency-audit.yml, digest-pinned all six Compose services and Dockerfiles, and expanded
+      unit/negative-control checks to 57 tests. Backlog v21 records zero authorised items and
+      zero unauthorised candidates; WebKit remains exploratory under Item #15. Latest handover is
+      v27 in session-notes/.
     docker:
       compose: [docker-compose.yml, docker-compose.ci.yml]
       compose_env: { GHCR_OWNER: gbrooks1970 }
@@ -92,13 +95,20 @@ projects:
     notes: >-
       Provider-switching Phases 0-1 completed 2026-08-17 as HBSP-28..33. The dependency-free v0.3.0
       release supplies the compatibility baseline, portable Question/ability seams, extensible event
-      envelope, conformance kit, and immutable ESM/CommonJS distribution. Zero provider items remain;
-      Calculator Phase 2 completed on 2026-08-19, while later portfolio migrations remain unpromoted.
+      envelope, conformance kit, and immutable ESM/CommonJS distribution. HBSP-36 (PR #63, 32cf241,
+      2026-12-26; exact-head main CI run 51967257255 incl. Stryker mutation and Pages run
+      51967257181 green, live sample report HTTP 200) hardened core runtime/reporting, excluded
+      sample/map files from the packed tarball (181 files), expanded checks to 165 tests across 20
+      files (closing HBSP-C1), cleared all 12 fixable dev advisories (0 prod / 0 Critical / 0 High;
+      3 dev-only moderate Stryker minimatch entries under dated policy exception DAP-001), added
+      weekly dependency-audit.yml, and kept immutable v0.3.0 frozen. Zero outstanding items remain
+      (backlog v23); Calculator Phase 2 completed on 2026-08-19, while later portfolio migrations
+      remain unpromoted. Latest handover is v9 in session-notes/.
 
   - project: calculator-screenplay-bdd
     github: NeoCognitus70/calculator-screenplay-bdd
     status: resting
-    status_label: "Closed 2026-08-19"
+    status_label: "Closed 2026-08-19; CAL-26 closed 2026-12-26"
     presentation_role: showcase
     gates: ["npm run verify"]
     orchestration_target: true
@@ -106,9 +116,15 @@ projects:
       Closed 2026-08-19 (terminal handover v5 FINAL) with zero outstanding backlog items.
       Provider-switching Phase 2 CAL-22..25 is complete: the consumer pins immutable v0.3.0, owns one
       static composition gateway and alternate provider, and permanently gates a bounded nine-check
-      dual-provider REST/conformance profile before the 42-test remainder. The project no longer
+      dual-provider REST/conformance profile before the remaining unit/API/BDD tests. CAL-26 (PR #47,
+      a982cc4, 2026-12-26; exact-head main CI run 51967223345 on Node [20, 24] and Pages run
+      51967223437 green, live API reference HTTP 200) added overflow HTTP 422 guarding, derived the
+      static API example from calculate(), split REST vs browser BDD fixtures, closed CAL-C1
+      negative controls (67/67 verify), added weekly dependency-audit.yml (0/0 audit, 0 lockfile
+      churn), and returned the project to closed/resting (backlog v24). The project no longer
       requires a sibling checkout. Runtime hot-switching, report parity, and later provider-switching
       phases remain unpromoted. Static API docs: https://neocognitus70.github.io/calculator-screenplay-bdd/.
+      Latest handover is v7 in session-notes/.
 
   - project: gb.automation.smoketests.sudoku.poc
     github: GBrooks1970/gb.automation.smoketests.sudoku.poc
@@ -238,7 +254,7 @@ projects:
     status: resting
     presentation_role: showcase
     orchestration_target: true
-    backlog_dialect: risk-block        # P-13 plan stage 2; parses 12/12 (8 Done / 4 Parked)
+    backlog_dialect: risk-block        # P-13 plan stage 2; parses 12/12 (9 Done / 3 Parked)
     gates:
       type: ci
       static: ["npm run typecheck"]
@@ -253,22 +269,26 @@ projects:
       Ninth portfolio project. ParaBank (Parasoft, Apache-2.0) as a pinned, Docker-backed
       banking SUT (never committed here; fetched at build). Two lanes: Serenity/JS + Playwright +
       Cucumber UI journeys (A1-A5) and API-first stateful BDD with a portfolio-first REST-SOAP
-      parity check (B1-B4); the current baseline is 14 API and 8 UI scenarios plus 36
-      SUT-independent unit tests. Phased delivery PB-P0..P5, the PB-CODEX-01..10 review
-      remediation, the public-evidence cycle and PB-PIN-01..05 maintenance are complete
-      (docs/backlog.md v30), leaving zero items requiring action. PBR-01, PBR-04 and PBR-05 are
-      `RECORDED` LOW risks, mapped to Parked rather than open work; a future upstream SUT pin bump
-      (DR-PB-02) is a revisit trigger, not a current backlog item. PBR-02, PBR-03, PBR-06 and
-      PBR-07 are resolved. Two lane-behaviour facts a fan-out must not re-derive:
-      under DR-PB-11 container-image registry drift only WARNS during a build and is fatal only
-      in `build-sut.ps1 -ValidateImagePinsOnly` and the scheduled `pin-drift` workflow, which
-      raises a tracking issue; and stale or unprovenanced performance evidence is withheld from
-      the published /perf/ page rather than failing the deploy. Decisions are in
-      docs/decision-register.md (DR-PB-01..11); latest handover is v5 in session-notes/ and
-      predates the v29-v30 backlog reconciliations, so the backlog governs current lifecycle state.
-      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
-      `static` CI job by a pinned `portfolio-kanban-generator` (`npm run lint:kanban`), is
-      published at https://gbrooks1970.github.io/parabank-bank-automation/kanban/.
+      parity check (B1-B4), plus three comparison styles (`test-style-02` 12 Playwright tests,
+      `test-style-03` 12 Serenity/JS Playwright tests, `test-style-06` 11 Postman/Newman Docker
+      tests); the current baseline is 14 API and 8 UI scenarios plus 143 SUT-independent unit tests.
+      PB-MAINT-01 (PR #101, ee37310, 2026-12-26; exact-head main ci run 51967345638 green incl.
+      Pages, live / and /kanban/ HTTP 200) aligned Cucumber 13.3, Serenity/JS 3.50 and Playwright
+      ~1.66.1 (0/0 audit, resolving PBR-09), locked `portfolio-kanban-generator@1.2.1` in
+      `devDependencies`, added weekly dependency-audit.yml, unified `K6Runner` in
+      `config/container-image-pins.psd1`, delivered Potential Next Steps 6 and 7 negative controls,
+      and hardened style-03 overdraft/credential-masking gates (docs/backlog.md v60, zero open
+      items). PBR-01, PBR-04 and PBR-05 remain `RECORDED` LOW risks, mapped to Parked rather than
+      open work; a future upstream SUT pin bump (DR-PB-02) is a revisit trigger, not a current
+      backlog item. Two lane-behaviour facts a fan-out must not re-derive: under DR-PB-11
+      container-image registry drift only WARNS during a build and is fatal only in
+      `build-sut.ps1 -ValidateImagePinsOnly` and the scheduled `pin-drift` workflow, which raises
+      a tracking issue; and stale or unprovenanced performance evidence is withheld from the
+      published /perf/ page rather than failing the deploy. Decisions are in
+      docs/decision-register.md; latest handover is v9 in session-notes/. The implementation Kanban
+      board, generated from `docs/backlog.md` and drift-gated in the `static` CI job by local
+      `portfolio-kanban-generator@1.2.1` (`npm run lint:kanban`), is published at
+      https://gbrooks1970.github.io/parabank-bank-automation/kanban/.
     docker:
       compose: [docker-compose.yml]
       images:
@@ -278,9 +298,9 @@ projects:
         - ref: tomcat:10.1.57-jre21-temurin-noble@sha256:0d187897e49c9ef3f642f52d19db7f4eab20657f4ab086e680481e10eb69d3fa
           purpose: Runtime base of parabank:d1bf006 (pin ParaBankRuntime); only present after a fresh build
           source: config/container-image-pins.psd1
-        - ref: grafana/k6@sha256:e7eeddf1ce2361df6920d925297f487c0ba549c44be242c6a9c22f28d9b08efa
-          purpose: Performance lane (perf workflow and local perf runs)
-          source: .github/workflows/perf.yml
+        - ref: grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276
+          purpose: Performance lane (perf workflow and local perf runs; pin K6Runner)
+          source: config/container-image-pins.psd1
       volumes: [parabank-m2]
       notes: >-
         `parabank:d1bf006` is built locally by scripts/build-sut.ps1 and is not in any registry; keep it
@@ -453,7 +473,7 @@ projects:
   - project: loan-origination-parity
     github: GBrooks1970/loan-origination-parity
     status: resting
-    status_label: "All 4 phases complete 2026-09-28"
+    status_label: "All 4 phases complete 2026-09-28; LOAN-MAINT-02 closed 2026-12-26"
     presentation_role: showcase
     sdd: true
     multi_stack: true
@@ -465,15 +485,21 @@ projects:
     notes: >-
       UK unsecured-loan origination workbench: one domain engine exercised through an in-memory core,
       a Node.js REST API, an Angular SPA and a Next.js backend-for-frontend by a single Serenity/JS
-      Screenplay harness reading one Gherkin store (106 scenarios). The CI parity gate compares
-      scenario counts and step text per folder across surfaces; server-side authorisation is proven
-      by forced-command scenarios that bypass the UI. Phase 4 stability proof: 10/10 dispatched runs
-      green on first attempt (2026-09-28). Backlog v8 has zero open and four resolved risks;
-      Windows report-tooling maintenance merged in PR #21 as 71089ca on 2026-11-03, with all eight
-      main CI jobs and the published parity evidence verified. Optional future work remains unpromoted.
-      The implementation Kanban board, generated from `docs/backlog.md` and drift-gated in the
-      `static` CI job by a pinned `portfolio-kanban-generator` (`npm run lint:kanban`), is
-      published at https://gbrooks1970.github.io/loan-origination-parity/kanban/.
+      Screenplay harness reading one Gherkin store (106 scenarios, 330/330 four-surface parity).
+      The CI parity gate compares scenario counts and step text per folder across surfaces;
+      server-side authorisation is proven by forced-command scenarios that bypass the UI. Phase 4
+      stability proof: 10/10 dispatched runs green on first attempt (2026-09-28). LOAN-MAINT-02
+      (PR #37, 8bfbfa4, 2026-12-26; exact-head main CI run 51967286568 passed all 8 jobs incl.
+      Pages, live / and /kanban/ HTTP 200) aligned Angular 22.3.4 and Serenity/JS 3.50.0 (0/0
+      audit), added weekly dependency-audit.yml, enforced API auth-before-validation and OpenAPI
+      closure, eliminated redundant UI reloads, closed Potential Next Step 6 with zero-skip parity
+      negative controls (62/62 unit/contract/tools tests), and replaced shell: true with portable
+      Windows runners. Backlog v20 has zero open risks and rests cleanly; optional future work
+      remains unpromoted. The implementation Kanban board, generated from `docs/backlog.md` and
+      drift-gated in the `static` CI job by a pinned `portfolio-kanban-generator@1.2.1`
+      (`npm run lint:kanban`), is published at
+      https://gbrooks1970.github.io/loan-origination-parity/kanban/. Latest handover is v5 in
+      session-notes/.
 
   - project: credit-dashboard-sut
     github: GBrooks1970/credit-dashboard-sut
